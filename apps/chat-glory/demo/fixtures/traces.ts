@@ -1,5 +1,5 @@
 /**
- * Synthetic conversations for demos, in the UI's export format (transformers JSONL
+ * Synthetic conversations for demos, in the UI's export format (Glory JSONL
  * traces): a `session` record followed by one `message` record per message.
  * Deterministic, so a trace and the demos recorded from it don't drift. Messages
  * carry no model, so the UI doesn't flag one the server doesn't have.
@@ -7,7 +7,7 @@
 
 import { createHash } from 'node:crypto';
 
-const HARNESS = 'transformers';
+const HARNESS = 'glory';
 const START = Date.UTC(2026, 9, 1, 9, 0, 0);
 
 interface ToolCall {
@@ -331,7 +331,7 @@ function diagrams(): Trace {
 			'    P --> G[Sample token]',
 			'    G -->|more| G',
 			'    G -->|SSE tokens| U',
-			'    click S href "https://github.com/origin-corps-team/glory-ui" "transformers on GitHub" _blank',
+			'    click S href "https://github.com/origin-corps-team/glory-ui" "Glory UI on GitHub" _blank',
 			'```',
 			'',
 			'Requests wait in the queue until a slot is free, then tokens stream back as they are sampled.'

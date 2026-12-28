@@ -2,7 +2,7 @@
 	One quant of a model as a chip: its label, any draft riding with it, its size and the action its state allows.
 	The props-in version of apps/chat-glory's ModelsDiscoverDetailsDownloadOptionsQuantDownloadButton: the app passes the state
 	and gets each action back as a callback; it never downloads anything itself. An idle chip with `href` is a link,
-	for pages that hand the install to another app (transformers's Install, a deep link).
+	for pages that hand the install to another app (Glory's Install, a deep link).
 -->
 <script lang="ts">
 	import ModelDownloadProgressBar from './ModelDownloadProgressBar.svelte';

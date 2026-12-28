@@ -129,7 +129,7 @@ function entry(model: string, nCtxTrain: number): ApiModelDataEntry {
 		in_cache: false,
 		meta: { n_ctx_train: nCtxTrain },
 		object: 'model',
-		owned_by: 'transformers',
+		owned_by: 'glory',
 		path: `/models/${model}`,
 		status: { value: ServerModelStatus.UNLOADED }
 	};

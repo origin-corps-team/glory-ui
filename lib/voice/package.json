@@ -1,7 +1,7 @@
 {
 	"name": "@origin-corps-team/glory-voice",
 	"version": "0.1.0",
-	"description": "Voice input for transformers frontend apps: capture, transcription and dictation.",
+	"description": "Voice input for Glory frontend apps: capture, transcription and dictation.",
 	"homepage": "https://github.com/origin-corps-team/glory-ui/tree/master/lib/voice",
 	"license": "MIT",
 	"repository": {

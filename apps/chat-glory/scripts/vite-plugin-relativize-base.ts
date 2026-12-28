@@ -49,6 +49,6 @@ export function relativizeBasePlugin(): Plugin {
 			},
 			order: 'post'
 		},
-		name: 'transformers:relativize-base'
+		name: 'glory-ui:relativize-base'
 	};
 }

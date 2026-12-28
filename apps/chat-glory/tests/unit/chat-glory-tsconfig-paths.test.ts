@@ -1,4 +1,4 @@
-import { transformersUiPaths } from '../../scripts/glory-ui.js';
+import { gloryUiPaths } from '../../scripts/glory-ui.js';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +20,7 @@ function absolute(paths: Record<string, string[]>): Record<string, string[]> {
 describe("tsconfig.json's Glory UI paths", () => {
 	it('match what scripts/glory-ui.js derives from the library', () => {
 		const tsconfig = JSON.parse(readFileSync(resolve(APP_DIR, 'tsconfig.json'), 'utf8'));
-		const expected = absolute(transformersUiPaths(resolve(APP_DIR, 'node_modules')));
+		const expected = absolute(gloryUiPaths(resolve(APP_DIR, 'node_modules')));
 		const actual = absolute(tsconfig.compilerOptions.paths);
 
 		for (const [specifier, targets] of Object.entries(expected)) {

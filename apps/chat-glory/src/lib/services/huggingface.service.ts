@@ -171,7 +171,7 @@ export class HuggingFaceService {
 
 	/** Details already fetched, for a caller that cannot await (a table sorting its rows). */
 	static cachedDetails(modelId: string): HfModelDetailInfo | null | undefined {
-		// transformers model ids carry the quant tag after a colon
+		// Glory model ids carry the quant tag after a colon
 		const [hfRepoId] = modelId.split(MODEL_ID.QUANTIZATION_SEPARATOR);
 
 		return HuggingFaceService.detailsCache.get(hfRepoId);
@@ -281,7 +281,7 @@ export class HuggingFaceService {
 		// Scan dash-separated segments left-to-right for the first quant match.
 		// - For sidecars like `mtp-Q4_0-180MB.gguf` the quant is `Q4_0`.
 		// - For embedded MTP like `Hy3-IQ1_M-mtp.gguf` we have `Hy3-IQ1_M` and `IQ1_M` matches.
-		// - For main files like `Transformers-3-8B-Q4_K_M.gguf` we land on the trailing quant.
+		// - For main files like `Glory-3-8B-Q4_K_M.gguf` we land on the trailing quant.
 		const segments = source.split(MODEL_ID.SEGMENT_SEPARATOR);
 		const quantIdx = segments.findIndex((seg) => MODEL_ID.QUANTIZATION_SEGMENT_REGEX.test(seg));
 		// Unsloth ships draft heads in two layouts: `shared-` files borrow the
@@ -772,7 +772,7 @@ export class HuggingFaceService {
 
 	/**
 	 * Parameter count a repo reports: a GGUF repo spells it out in its metadata,
-	 * a transformers repo reports it in its SafeTensors index.
+	 * a Glory repo reports it in its SafeTensors index.
 	 */
 	static parameterCount(details?: HfModelDetailInfo | null): number | null {
 		return details?.gguf?.total ?? details?.safetensors?.total ?? null;

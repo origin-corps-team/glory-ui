@@ -13,7 +13,7 @@ flowchart LR
     Q -->|no| W[Queue]
     W --> D
     D -->|SSE tokens| U
-    click S href "https://github.com/origin-corps-team/glory-ui" "transformers on GitHub" _blank
+    click S href "https://github.com/origin-corps-team/glory-ui" "Glory UI on GitHub" _blank
     click D call alert(1)
 ${fence}
 

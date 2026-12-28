@@ -28,7 +28,7 @@
 
 	const QWEN = model('Qwen3-8B', 'Qwen');
 	const GEMMA = model('gemma-3n-E4B-it', 'google');
-	const TRANSFORMERS = model('Transformers-3.2-3B-Instruct', 'meta');
+	const TRANSFORMERS = model('Glory-3.2-3B-Instruct', 'meta');
 	const PHI = model('Phi-4-mini', 'microsoft');
 	const REMOVED_MODEL = 'acme/Removed-7B';
 	const REASONING_ROW_NAME = /^Reasoning/;

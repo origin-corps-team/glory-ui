@@ -208,7 +208,7 @@ Build right before packing: the package carries whatever is in `dist`, and this 
 
 ## Related documentation
 
-- [transformers server](../../../tools/server/README.md)
+- [Glory server](../../../tools/server/README.md)
 - [Multimodal input](../../../docs/multimodal.md)
 - [Function calling](../../../docs/function-calling.md)
 - [`DESIGN.md`](DESIGN.md), the design rules, and [`AGENTS.md`](AGENTS.md), the conventions for agents

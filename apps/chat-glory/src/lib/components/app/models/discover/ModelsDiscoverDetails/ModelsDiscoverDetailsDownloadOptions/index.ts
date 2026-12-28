@@ -20,5 +20,5 @@ export { default as ModelsDiscoverDetailsDownloadOptionsQuantDownloadButton } fr
 /** Chip for a draft a downloaded model is missing; posts the model with that kind, so the server keeps what is on disk and pulls the draft. */
 export { default as ModelsDiscoverDetailsDownloadOptionsDraftDownloadButton } from './ModelsDiscoverDetailsDownloadOptionsDraftDownloadButton.svelte';
 
-/** The `transformers serve -hf ...` command box of one row, with a draft type pick and a copy button. */
+/** The `glory-server serve -hf ...` command box of one row, with a draft type pick and a copy button. */
 export { default as ModelsDiscoverDetailsDownloadOptionsDownloadCommand } from './ModelsDiscoverDetailsDownloadOptionsDownloadCommand.svelte';

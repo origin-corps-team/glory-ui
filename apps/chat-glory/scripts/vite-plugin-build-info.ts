@@ -6,7 +6,7 @@ import type { Plugin } from 'vite';
 const OUTPUT_DIR = process.env.GLORY_UI_OUT_DIR ?? BUILD_CONFIG.OUTPUT_DIR;
 
 /**
- * Write build.json with the transformers release build number.
+ * Write build.json with the Glory release build number.
  *
  * TRANSFORMERS_BUILD_NUMBER is passed from CMake -> npm -> vite via env var.
  * Used for display of the current glory-server release (e.g. "b1234").
@@ -34,6 +34,6 @@ export function buildInfoPlugin(): Plugin {
 			},
 			order: 'post'
 		},
-		name: 'transformers:build-info'
+		name: 'glory-ui:build-info'
 	};
 }

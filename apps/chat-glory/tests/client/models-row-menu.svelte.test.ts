@@ -32,7 +32,7 @@ function loadedEntry(id: string): ApiModelDataEntry {
 		id,
 		in_cache: true,
 		object: 'model',
-		owned_by: 'transformers',
+		owned_by: 'glory',
 		path: `/models/${id}`,
 		status: { value: ServerModelStatus.LOADED }
 	};

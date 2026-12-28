@@ -1,7 +1,7 @@
 {
 	"name": "@origin-corps-team/glory-ui",
 	"version": "0.7.1",
-	"description": "Shared UI library for transformers frontend apps.",
+	"description": "Shared UI library for Glory frontend apps.",
 	"license": "MIT",
 	"repository": {
 		"type": "git",

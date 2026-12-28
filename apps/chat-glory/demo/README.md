@@ -39,7 +39,7 @@ DEMO_STORYBOOK=ui npm run demo:record -- demo/<name>
 
 ### Conversations
 
-Demos that need existing chats import them with `test.use({ traces: ['long-chat'] })`, through Settings > Data before the video starts. Traces use the export format (transformers JSONL), so the Hub shows them as Transformers traces:
+Demos that need existing chats import them with `test.use({ traces: ['long-chat'] })`, through Settings > Data before the video starts. Traces use the export format (Glory JSONL), so the Hub shows them as Glory traces:
 
 - `fixtures/traces.ts` generates the built-in ones: `long-chat` (36 tall exchanges) and `agentic-debugging` (long reasoning, shell output and code blocks).
 - Any other name is downloaded as `<name>.jsonl` from `DEMO_TRACES_DATASET`, e.g. an exported conversation uploaded there.

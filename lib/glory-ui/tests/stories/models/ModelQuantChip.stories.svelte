@@ -77,7 +77,7 @@
 
 			{#snippet command()}
 				<pre
-					class="overflow-x-auto rounded-lg bg-(--surface-code) px-3 py-2 text-caption text-(--fg-code)">transformers serve -hf origin-corps-team/Qwen3.8-27B-GGUF:Q4_K_M</pre>
+					class="overflow-x-auto rounded-lg bg-(--surface-code) px-3 py-2 text-caption text-(--fg-code)">glory-server serve -hf origin-corps-team/Qwen3.8-27B-GGUF:Q4_K_M</pre>
 			{/snippet}
 		</ModelQuantRow>
 

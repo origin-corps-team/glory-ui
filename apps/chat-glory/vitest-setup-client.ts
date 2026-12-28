@@ -45,7 +45,7 @@ beforeEach(() => {
 								in_cache: false,
 								meta: {},
 								object: 'model',
-								owned_by: 'transformers',
+								owned_by: 'glory',
 								path: 'models/test-model.gguf',
 								status: { value: 'unloaded' }
 							}

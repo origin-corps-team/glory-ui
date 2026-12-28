@@ -26,7 +26,7 @@ function entry(id: string, sidecars: string[] = [], status = ServerModelStatus.D
 		id,
 		in_cache: true,
 		object: 'model',
-		owned_by: 'transformers',
+		owned_by: 'glory',
 		path: `/models/${id}`,
 		sidecars,
 		status: { value: status }

@@ -107,7 +107,7 @@ export class ConversationTransferService {
 
 		ConversationTransferService.triggerDownload(
 			blob,
-			`transformers_settings_${date}${FileExtensionText.JSON}`
+			`glory_settings_${date}${FileExtensionText.JSON}`
 		);
 	}
 

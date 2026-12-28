@@ -20,7 +20,7 @@ function routerEntry(id: string, status: ServerModelStatus): ApiModelDataEntry {
 		id,
 		in_cache: true,
 		object: 'model',
-		owned_by: 'transformers',
+		owned_by: 'glory',
 		path: `/models/${id}`,
 		status: { value: status }
 	};

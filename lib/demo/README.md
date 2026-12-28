@@ -1,6 +1,6 @@
 # @origin-corps-team/glory-demo
 
-Scripted demo videos of the transformers frontend apps, for pull requests and docs: a Playwright script drives the app like a person, and the harness records it and renders an mp4 with an animated GIF preview. It lives in this repository at `lib/demo`. It is a private package, not published to npm: an app in this repo adds it as a local dependency and imports it by name.
+Scripted demo videos of the Glory frontend apps, for pull requests and docs: a Playwright script drives the app like a person, and the harness records it and renders an mp4 with an animated GIF preview. It lives in this repository at `lib/demo`. It is a private package, not published to npm: an app in this repo adds it as a local dependency and imports it by name.
 
 - **PR demos** live in the PR description, as a `ts demo` code block.
 - **Docs demos** live in the storage target, under `scripts/docs/`.

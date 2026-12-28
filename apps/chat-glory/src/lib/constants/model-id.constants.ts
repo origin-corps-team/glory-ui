@@ -75,7 +75,7 @@ export const MODEL_ID = {
 	 * The token matches case-insensitively (real repos ship uppercase
 	 * heads, e.g. `Model-MTP-BF16.gguf`) and is normalized through
 	 * `sidecarFromFileToken`; the server's filename grammar
-	 * (the transformers server download path) matches the same segments.
+	 * (the Glory server download path) matches the same segments.
 	 */
 	SIDECAR_PREFIX_REGEX: new RegExp(`^(${SIDECAR_TOKEN_ALTERNATION})-(.*)$`, 'i'),
 
@@ -100,5 +100,5 @@ export const MODEL_ID = {
  */
 export const WEIGHT_FLAVOR_PREFIX_REGEX = /^(?:ternary|binary)-/i;
 
-/** The org whose models transformers publishes: the model selector's trigger leaves its name out. */
+/** The org whose models Glory publishes: the model selector's trigger leaves its name out. */
 export const DEFAULT_MODEL_ORG = 'origin-corps-team';

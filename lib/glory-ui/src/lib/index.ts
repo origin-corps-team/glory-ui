@@ -1,4 +1,4 @@
-// public API of the library; grows as pieces are extracted from Glory UI (apps/chat-glory in transformers) and glory-ui pages.
+// public API of the library; grows as pieces are extracted from Glory UI (apps/chat-glory) and glory-ui pages.
 // Styles are separate entry points: @origin-corps-team/glory-ui/theme.css (everything), tokens.css, fonts.css, surfaces.css.
 export { cn, tv, type WithElementRef, type WithoutChild, type WithoutChildren, type WithoutChildrenOrChild } from './components/ui/utils.js';
 export { ActionIcon } from './components/app/actions/index.js';

@@ -13,7 +13,7 @@
 	const rows = [
 		{ context: '131k', model: 'Qwen3.8-27B', quant: 'Q4_K_M', size: '16.4 GB' },
 		{ context: '131k', model: 'Qwen3.8-27B', quant: 'Q8_0', size: '28.7 GB' },
-		{ context: '8k', model: 'Transformers-3.2-3B', quant: 'Q4_K_M', size: '2.0 GB' }
+		{ context: '8k', model: 'Glory-3.2-3B', quant: 'Q4_K_M', size: '2.0 GB' }
 	];
 </script>
 

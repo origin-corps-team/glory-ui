@@ -276,7 +276,7 @@ function stageHtml(layout: Layout, dark: boolean): string {
 				<div id="caption" data-font="${CAPTION_FONT_U * u}" data-min-font="${CAPTION_MIN_FONT_U * u}"
 					data-rise="${CAPTION_RISE_U * u}"></div>
 			</div>
-			<div id="logo"><img src="/brand/logo/svg/lockup/transformers/logo-glory-${mark}.svg" /></div>
+			<div id="logo"><img src="/brand/logo/svg/lockup/glory/logo-glory-${mark}.svg" /></div>
 		</body>`;
 }
 

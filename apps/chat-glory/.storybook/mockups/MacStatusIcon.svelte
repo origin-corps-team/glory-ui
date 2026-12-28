@@ -1,5 +1,5 @@
 <!--
-	A macOS menu bar status icon, for the menu bar mockup: the real SF Symbols, copied from transformers's site
+	A macOS menu bar status icon, for the menu bar mockup: the real SF Symbols, copied from Glory's site
 	(origin-corps-team/glory-pages, src/lib/components/app/misc/MacStatusIcon.svelte), where each was exported from SF Symbols at
 	medium weight and its paths taken from the PDF. Each sizes itself from the surrounding font size, keeping the sizes
 	macOS draws them at relative to each other, Wi-Fi at 1em.

@@ -9,7 +9,7 @@ describe('modelFamilyKey', () => {
 	it('folds the leading letters of the model name', () => {
 		expect(modelFamilyKey('Qwen3.5-27B')).toBe('Qwen');
 		expect(modelFamilyKey('Qwen3.8-27B-GGUF')).toBe('Qwen');
-		expect(modelFamilyKey('Transformers-3.2-3B-Instruct')).toBe('Transformers');
+		expect(modelFamilyKey('Glory-3.2-3B-Instruct')).toBe('Transformers');
 	});
 
 	it('uses the model and not the org', () => {
@@ -30,7 +30,7 @@ describe('groupModelFamilies', () => {
 	const rows = [
 		{ name: 'origin-corps-team/Qwen3.5-9B-GGUF' },
 		{ name: 'unsloth/Qwen3.8-27B-GGUF' },
-		{ name: 'meta-transformers/Transformers-3.2-3B-Instruct' },
+		{ name: 'meta-glory/Glory-3.2-3B-Instruct' },
 		{ name: 'org/tiny-transformers-1.1B' }
 	];
 	const modelOf = (row: { name: string }) => row.name;
@@ -61,7 +61,7 @@ describe('modelsUnderSharedFamilies', () => {
 	const rows = [
 		{ id: 'qwen-9', name: 'origin-corps-team/Qwen3.5-9B-GGUF' },
 		{ id: 'qwen-27', name: 'unsloth/Qwen3.8-27B-GGUF' },
-		{ id: 'transformers', name: 'meta-transformers/Transformers-3.2-3B-Instruct' }
+		{ id: 'transformers', name: 'meta-glory/Glory-3.2-3B-Instruct' }
 	];
 	const modelOf = (row: { name: string }) => row.name;
 	const keyOf = (row: { id: string }) => row.id;

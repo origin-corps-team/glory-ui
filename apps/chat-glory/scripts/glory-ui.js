@@ -54,7 +54,7 @@ export const GLORY_UI_ALIASES = GLORY_UI_EXPORTS.map(([specifier, path]) => ({
  * The entry points and the dependencies as TypeScript paths.
  * @param {string} nodeModules this app's node_modules, as the tsconfig that takes the paths sees it
  */
-export function transformersUiPaths(nodeModules) {
+export function gloryUiPaths(nodeModules) {
 	/** @type {Record<string, string[]>} */
 	const paths = {};
 

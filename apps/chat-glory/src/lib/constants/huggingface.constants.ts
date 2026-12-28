@@ -198,7 +198,7 @@ export const HF_SIZE_STRING_REGEX = /^\s*([\d.]+)\s*([a-z]+)\s*$/i;
 
 /**
  * Byte multiplier for a size suffix (`k` kilobyte, `m` megabyte, ...) as used by
- * the transformers catalog `size` strings, whose suffix is lowercase.
+ * the Glory catalog `size` strings, whose suffix is lowercase.
  */
 export const HF_SIZE_SUFFIX_BYTES: Readonly<Record<string, number>> = {
 	b: BYTE,

@@ -12,9 +12,9 @@ import { DEFAULT_MODEL_ORG, FILE_PATH_SEPARATOR_REGEX, MODEL_ID } from '#lib/con
  * @returns The normalized model name
  *
  * @example
- * normalizeModelName('models/transformers-3.1-8b') // Returns: 'transformers-3.1-8b' (multiple slashes -> filename)
+ * normalizeModelName('models/glory-3.1-8b')     // Returns: 'glory-3.1-8b' (multiple slashes -> filename)
  * normalizeModelName('C:\\Models\\gpt-4') // Returns: 'gpt-4' (multiple slashes -> filename)
- * normalizeModelName('meta-transformers/Transformers-3.1-8B') // Returns: 'meta-transformers/Transformers-3.1-8B' (Hugging Face format)
+ * normalizeModelName('meta-glory/Glory-3.1-8B') // Returns: 'meta-glory/Glory-3.1-8B' (Hugging Face format)
  * normalizeModelName('simple-model') // Returns: 'simple-model' (no slash)
  * normalizeModelName('  spaced  ') // Returns: 'spaced'
  * normalizeModelName('') // Returns: ''

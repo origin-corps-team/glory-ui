@@ -15,7 +15,7 @@ const THINKING_KWARG_VARS = ['enable_thinking', 'reasoning_effort', 'thinking_bu
 /**
  * Paired thinking-content tag patterns.
  *
- * Inspected: transformers-cpp-deepseek-r1/v3, nim-nemotron-{3,4}-nano, qwen-qwq-32b,
+ * Inspected: glory-cpp-deepseek-r1/v3, nim-nemotron-{3,4}-nano, qwen-qwq-32b,
  * qwen-3-32b, google-gemma-4-31b-it, kimikimi-k2-thinking, apertus-8b-instruct,
  * mistralai-Mistral-Small-3.2-24B, ByteDance-Seed-OSS.
  *

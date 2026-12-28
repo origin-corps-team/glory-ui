@@ -27,7 +27,7 @@ function entry(
 		id,
 		in_cache: true,
 		object: 'model',
-		owned_by: 'transformers',
+		owned_by: 'glory',
 		path: `/models/${id}`,
 		sidecars,
 		status: { args, value: status }

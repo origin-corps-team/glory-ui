@@ -71,7 +71,7 @@ describe('windowLocalGroups', () => {
 describe('filterModelOptions', () => {
 	const options = [
 		{ ...option('org/Qwen3-8B'), aliases: ['qwen'], tags: ['vision'] },
-		option('org/Transformers-3-8B')
+		option('org/Glory-3-8B')
 	];
 
 	it('keeps every option without a term', () => {
@@ -80,7 +80,7 @@ describe('filterModelOptions', () => {
 
 	it('matches the model id and the name', () => {
 		expect(filterModelOptions(options, 'transformers').map((item) => item.model)).toEqual([
-			'org/Transformers-3-8B'
+			'org/Glory-3-8B'
 		]);
 	});
 

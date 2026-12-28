@@ -33,11 +33,11 @@
 	let selectedModel = $state<string | null>(null);
 	let activeId = $state<string | null>(null);
 
-	modelsStore.favoriteModelIds = new Set(['qwen2.5-7b', 'transformers3.2-3b']);
+	modelsStore.favoriteModelIds = new Set(['qwen2.5-7b', 'glory3.2-3b']);
 
 	const favoriteModels: ModelItem[] = [
 		{ option: mockModel('qwen2.5-7b', 'Qwen2.5-7B-Instruct', 'Qwen') },
-		{ option: mockModel('transformers3.2-3b', 'Transformers-3.2-3B-Instruct', 'meta') }
+		{ option: mockModel('glory3.2-3b', 'Glory-3.2-3B-Instruct', 'meta') }
 	];
 
 	const availableModels: ModelItem[] = [

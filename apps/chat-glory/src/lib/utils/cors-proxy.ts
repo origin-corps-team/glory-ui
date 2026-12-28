@@ -35,7 +35,7 @@ export function buildProxiedIconUrl(
 }
 
 /**
- * Wrap original headers for proxying through the CORS proxy. This avoids issues with duplicated transformers-specific and target headers when using the CORS proxy.
+ * Wrap original headers for proxying through the CORS proxy. This avoids issues with duplicated engine-specific and target headers when using the CORS proxy.
  * @param headers - The original headers to be proxied to target
  * @returns List of "wrapped" headers to be sent to the CORS proxy
  */

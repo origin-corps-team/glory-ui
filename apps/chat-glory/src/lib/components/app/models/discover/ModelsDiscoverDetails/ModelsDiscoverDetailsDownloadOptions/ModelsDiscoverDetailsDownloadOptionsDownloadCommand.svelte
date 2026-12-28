@@ -35,7 +35,7 @@
 		quant = null
 	}: Props = $props();
 
-	/** The transformers serve command: the row's quant and, when it rides along, the draft. */
+	/** The glory-server serve command: the row's quant and, when it rides along, the draft. */
 	let command = $derived.by(() => {
 		const parts = [
 			SERVE_COMMAND.BIN,

@@ -1,6 +1,6 @@
 <!--
 	A crop of a desktop for the OS mockups, laid out at a screen's size (at least width, filling a wider frame) and
-	scaled down to fit a narrower one, like a screenshot: the wallpaper transformers's site uses for its menu bar picture
+	scaled down to fit a narrower one, like a screenshot: the wallpaper Glory's site uses for its menu bar picture
 	(origin-corps-team/glory-pages), a clear daytime sky in light, the same sky at night in dark, with the mockup laid on it.
 	align puts the mockup at the top (a menu bar), at the bottom (a Dock, a taskbar), in the middle, or splits it, the
 	first at the top and the last at the bottom (a menu bar over a Dock).

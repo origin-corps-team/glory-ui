@@ -108,7 +108,7 @@ export async function runGlobSearchWithChildren(
 
 		if (direct.error || direct.entries.length > 0 || !canLookDeeper) return direct;
 
-		// no such name in that folder (`~/transformers`): look for it further down (`~/git/transformers`)
+		// no such name in that folder (`~/work`): look for it further down (`~/git/work`)
 		const deep = await runGlobSearch(
 			{ ...direct.args, maxDepth: searchDepth },
 			options.type ?? GlobSearchType.ALL,
@@ -251,9 +251,9 @@ async function runFuzzyFolderSearch(
 }
 
 /**
- * The working-directory picker's search. A query with a path in it (`git/transformers`,
+ * The working-directory picker's search. A query with a path in it (`git/work`,
  * `~/git`, `/usr/lo`) navigates: it matches the last segment among the parent's
- * children. A plain name (`transformers`) is looked up anywhere under home, nearest
+ * children. A plain name (`project`) is looked up anywhere under home, nearest
  * folders first: `onPartial` gets the shallow results while the deeper walk
  * runs. Either way a search that finds nothing is retried allowing for a typo.
  */

@@ -22,11 +22,11 @@ export const SPEC_TYPE: Record<ModelDraftSidecar, string> = {
 };
 
 /**
- * Fixed tokens of the standalone `transformers serve` command preview, so the command
+ * Fixed tokens of the standalone `glory-server serve` command preview, so the command
  * builder and its rendered spans share one source of the CLI spelling.
  */
 export const SERVE_COMMAND = {
-	BIN: 'transformers',
+	BIN: 'glory',
 	MODEL_FLAG: '-hf',
 	SPEC_TYPE_FLAG: '--spec-type',
 	SUBCOMMAND: 'serve'

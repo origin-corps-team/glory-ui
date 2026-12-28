@@ -24,7 +24,7 @@ function routerEntry(id: string, status: ServerModelStatus): ApiModelDataEntry {
 		id,
 		in_cache: true,
 		object: 'model',
-		owned_by: 'transformers',
+		owned_by: 'glory',
 		path: `/models/${id}`,
 		status: { value: status }
 	};
@@ -39,12 +39,12 @@ describe('groupModelQuants', () => {
 		const groups = groupModelQuants([
 			option('org/Qwen3-8B:Q4_K_M'),
 			option('org/Qwen3-8B:Q8_0'),
-			option('org/Transformers-3-8B:Q4_K_M')
+			option('org/Glory-3-8B:Q4_K_M')
 		]);
 
 		expect(groups.map((group) => [group.key, group.kind, group.quants.length])).toEqual([
 			['org/Qwen3-8B', ModelGroupKind.QUANTS, 2],
-			['org/Transformers-3-8B', ModelGroupKind.QUANTS, 1]
+			['org/Glory-3-8B', ModelGroupKind.QUANTS, 1]
 		]);
 	});
 

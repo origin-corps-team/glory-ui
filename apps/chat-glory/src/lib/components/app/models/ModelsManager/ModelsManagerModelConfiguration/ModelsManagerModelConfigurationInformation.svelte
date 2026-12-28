@@ -24,7 +24,7 @@
 	let meta = $derived(option.meta);
 	let gguf = $derived(hub?.gguf ?? null);
 	let quant = $derived(option.parsedId?.quantization ?? null);
-	// a GGUF carries the count in its metadata, a transformers repo in its SafeTensors index
+	// a GGUF carries the count in its metadata, a Glory repo in its SafeTensors index
 	let hubParameters = $derived(HuggingFaceService.parameterCount(hub));
 	let draftSidecars = $derived(option.draftSidecars ?? []);
 

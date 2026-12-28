@@ -18,13 +18,13 @@
 	<StateGallery columns={2}>
 		<StateGalleryItem label="Match" note="the query marked in the result">
 			<span class="text-body-sm">
-				<HighlightedMatch query="transformers" text="Meta-Transformers-3.1-8B-Instruct" />
+				<HighlightedMatch query="transformers" text="Meta-Glory-3.1-8B-Instruct" />
 			</span>
 		</StateGalleryItem>
 
 		<StateGalleryItem label="No match">
 			<span class="text-body-sm">
-				<HighlightedMatch query="qwen" text="Meta-Transformers-3.1-8B-Instruct" />
+				<HighlightedMatch query="qwen" text="Meta-Glory-3.1-8B-Instruct" />
 			</span>
 		</StateGalleryItem>
 	</StateGallery>

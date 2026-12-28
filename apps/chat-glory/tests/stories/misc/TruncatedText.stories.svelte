@@ -24,7 +24,7 @@
 
 		<StateGalleryItem label="Truncated" note="hover for the tooltip">
 			<div class="w-56 text-body-sm">
-				<TruncatedText text="unsloth/Meta-Transformers-3.1-70B-Instruct-GGUF:Q4_K_M" />
+				<TruncatedText text="unsloth/Meta-Glory-3.1-70B-Instruct-GGUF:Q4_K_M" />
 			</div>
 		</StateGalleryItem>
 	</StateGallery>

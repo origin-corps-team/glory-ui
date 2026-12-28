@@ -81,7 +81,7 @@ class ModelsDiscoverStore {
 	}
 
 	/**
-	 * Fill the list from the transformers catalog, one repo per catalog size. Every repo
+	 * Fill the list from the Glory catalog, one repo per catalog size. Every repo
 	 * is fetched with its file tree, so a catalog row carries the same data a search
 	 * result does. No-op when already loaded or in flight.
 	 */

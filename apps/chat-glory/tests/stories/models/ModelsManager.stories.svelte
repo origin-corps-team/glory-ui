@@ -34,7 +34,7 @@
 
 	const qwen = option('origin-corps-team/Qwen3.8-27B-GGUF:Q4_K_M', 'Qwen3.8-27B', 131_072);
 	const qwenQ8 = option('origin-corps-team/Qwen3.8-27B-GGUF:Q8_0', 'Qwen3.8-27B', 131_072);
-	const transformers = option('unsloth/Transformers-3.2-3B-GGUF:Q4_K_M', 'Transformers-3.2-3B', 8192);
+	const gloryModel = option('unsloth/Glory-3.2-3B-GGUF:Q4_K_M', 'Glory-3.2-3B', 8192);
 	const hiddenRepo = option('org/Experimental-MoE-GGUF:Q4_K_M', 'Experimental-MoE', 32_768);
 
 	const section = (
@@ -58,7 +58,7 @@
 			id: qwen.model,
 			in_cache: true,
 			object: 'model',
-			owned_by: 'transformers',
+			owned_by: 'glory',
 			path: `/models/${qwen.model}`,
 			status: { value: ServerModelStatus.LOADED }
 		}

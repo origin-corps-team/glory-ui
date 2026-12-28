@@ -1,7 +1,7 @@
 /**
  * versionStore - Build version information
  *
- * `build`: transformers build number from `build.json`, embedded at transformers
+ * `build`: Glory build number from `build.json`, embedded at build time
  * build time (TRANSFORMERS_BUILD_NUMBER). Shown in the UI when `showBuildVersion`
  * is enabled; `'dev'` in dev mode. A newer build of the app itself is noticed by
  * SvelteKit (`updated` from `$app/state`), see usePwa().

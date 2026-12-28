@@ -57,7 +57,7 @@ export const APPLE_ASSETS = {
  */
 export const PWA_MANIFEST = {
 	background_color: THEME_COLORS.BACKGROUND_LIGHT,
-	description: 'Glory UI — local AI chat interface for the transformers server',
+	description: 'Glory UI — the local chat interface for Transformers-Fusion, served by glory-server.',
 	display: 'standalone' as const,
 	icons: [
 		{ sizes: '64x64', src: 'pwa-64x64.png', type: 'image/png' },
@@ -125,7 +125,7 @@ export const PWA_MANIFEST_PLUGIN = {
 	CONTENT_TYPE: 'application/manifest+json',
 	/** Vite environment that builds the browser bundle, the one the manifest goes with */
 	ENVIRONMENT: 'client',
-	NAME: 'transformers:pwa-manifest'
+	NAME: 'glory-ui:pwa-manifest'
 } as const;
 
 // Used by the server middleware to skip API key validation.

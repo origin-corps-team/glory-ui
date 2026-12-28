@@ -2,7 +2,7 @@
 	"name": "@origin-corps-team/glory-huggingface",
 	"version": "0.1.0",
 	"private": true,
-	"description": "A Hugging Face account for transformers frontend apps: sign in from the browser and share conversations as agent traces.",
+	"description": "A Hugging Face account for Glory frontend apps: sign in from the browser and share conversations as agent traces.",
 	"homepage": "https://github.com/origin-corps-team/glory-ui/tree/master/lib/huggingface",
 	"license": "MIT",
 	"repository": {

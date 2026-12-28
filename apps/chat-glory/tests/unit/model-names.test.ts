@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 describe('normalizeModelName', () => {
 	it('preserves Hugging Face org/model format (single slash)', () => {
 		// Single slash is treated as Hugging Face format and preserved
-		expect(normalizeModelName('meta-transformers/Transformers-3.1-8B')).toBe('meta-transformers/Transformers-3.1-8B');
+		expect(normalizeModelName('meta-glory/Glory-3.1-8B')).toBe('meta-glory/Glory-3.1-8B');
 		expect(normalizeModelName('models/model-name-1')).toBe('models/model-name-1');
 	});
 

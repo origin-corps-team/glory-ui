@@ -1,5 +1,5 @@
 /**
- * Model UI: how a model is shown in Glory UI and on transformers. Every component takes model data in and reports
+ * Model UI: how a model is shown in Glory UI and on Glory. Every component takes model data in and reports
  * what the user did out; fetching, downloading and loading models stay in each app.
  */
 export { default as ModelCard } from './ModelCard.svelte';

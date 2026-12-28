@@ -981,7 +981,7 @@ export class ChatService {
 
 			const data = await response.json();
 
-			// transformers attaches a timings object with the exact fresh and
+			// Glory attaches a timings object with the exact fresh and
 			// cached prompt token split; usage.prompt_tokens is the
 			// OpenAI-compatible total, kept as fallback.
 			if (typeof data?.timings?.prompt_n === 'number') {

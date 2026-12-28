@@ -10,8 +10,7 @@ The UI of Transformers-Fusion: the packages in `lib` and the apps built on them.
 │   ├── demo/         @origin-corps-team/glory-demo: scripted demo videos for PRs and docs
 │   └── huggingface/  @origin-corps-team/glory-huggingface: a Hugging Face account, and sharing to it
 └── apps/
-    ├── chat-glory/   Chat Glory, the chat app that glory-server serves
-    └── code-glory/   Code Glory, the code workspace over the engine's routes
+    └── chat-glory/   Chat Glory, the chat app that glory-server serves
 ```
 
 - [`lib/glory-ui`](lib/glory-ui/README.md) draws the parts and handles interaction, with no business logic. It is built with

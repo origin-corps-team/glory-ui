@@ -51,7 +51,7 @@ export function nerdamerPlugin(): Plugin {
 
 			return `export default async () => ${JSON.stringify(bundled)};`;
 		},
-		name: 'transformers:nerdamer',
+		name: 'glory-ui:nerdamer',
 		resolveId(id) {
 			return id === VIRTUAL_ID ? RESOLVED_ID : undefined;
 		}

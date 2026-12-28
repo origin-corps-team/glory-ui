@@ -42,7 +42,7 @@
 		renderOption?: import('svelte').Snippet<[ModelItem, ModelRowDress]>;
 		/** Favorite models of every backend, listed after the loaded ones. */
 		favorites?: ModelItem[];
-		/** Loaded models of every transformers-compat backend, leading the list. */
+		/** Loaded models of every Glory-compat backend, leading the list. */
 		loaded?: ModelItem[];
 		/** Keep the organization name on every model id, whether or not it tells models apart. */
 		showOrgName?: boolean;

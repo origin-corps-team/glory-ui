@@ -14,7 +14,7 @@ export interface HfModelSearchParams {
 	search?: string;
 	/** Filter by pipeline task (e.g., "text-generation", "image-generation") */
 	pipeline_tag?: string;
-	/** Filter by library (e.g., "transformers", "diffusers", "gguf") */
+	/** Filter by library (e.g., "gguf", "diffusers"); the Hub's own library tag names pass through */
 	library_name?: string;
 	/** Filter by tag (e.g., "gguf") */
 	filter?: string;
@@ -47,7 +47,7 @@ export interface HfModelSearchParams {
 export interface HfModelInfo {
 	/** Unique document ID */
 	_id: string;
-	/** Model ID (e.g., "meta-transformers/Transformers-3.1-8B-Instruct") */
+	/** Model ID (e.g., "meta-glory/Glory-3.1-8B-Instruct") */
 	id: string;
 	/** Number of likes */
 	likes: number;
@@ -61,7 +61,7 @@ export interface HfModelInfo {
 	tags: string[];
 	/** Pipeline task (e.g., "text-generation") */
 	pipeline_tag: string | null;
-	/** Library name (e.g., "transformers", "diffusers") */
+	/** Library name (e.g., "gguf", "diffusers") */
 	library_name: string | null;
 	/** Creation timestamp; only present when the query expands the field */
 	createdAt?: string;
@@ -154,7 +154,7 @@ export interface HfModelDetailInfo extends HfModelInfo {
 	cardData?: HfModelCardData;
 	/** GGUF metadata (only present when full=true for GGUF repos) */
 	gguf?: HfModelGguf;
-	/** SafeTensors counts (only present when full=true for transformers repos) */
+	/** SafeTensors counts (only present when full=true for Glory repos) */
 	safetensors?: {
 		/** Total parameter count */
 		total?: number;
@@ -209,7 +209,7 @@ export interface HfModelApiResponse {
 	total?: number;
 }
 
-// transformers model catalog (https://transformers/v1/catalog.json)
+// Glory model catalog (the discover catalog URL)
 
 /** A single GGUF build/repo within a catalog size. */
 export interface HfCatalogBuild {

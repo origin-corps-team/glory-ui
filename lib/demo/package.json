@@ -2,7 +2,7 @@
 	"name": "@origin-corps-team/glory-demo",
 	"version": "0.1.0",
 	"private": true,
-	"description": "Scripted demo videos of transformers frontend apps, for pull requests and docs.",
+	"description": "Scripted demo videos of Glory frontend apps, for pull requests and docs.",
 	"homepage": "https://github.com/origin-corps-team/glory-ui/tree/master/lib/demo",
 	"license": "MIT",
 	"repository": {

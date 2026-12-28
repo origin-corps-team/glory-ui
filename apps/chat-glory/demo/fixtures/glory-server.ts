@@ -36,7 +36,7 @@ export async function mockTransformersServer(
 	const data = models.map((id) => ({
 		id,
 		object: 'model',
-		owned_by: 'transformers',
+		owned_by: 'glory',
 		status: { value: 'loaded' }
 	}));
 

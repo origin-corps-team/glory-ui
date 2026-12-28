@@ -121,6 +121,6 @@ export function splashScreenPlugin(): Plugin {
 			},
 			order: 'post'
 		},
-		name: 'transformers:splash-screen'
+		name: 'glory-ui:splash-screen'
 	};
 }

@@ -4,8 +4,8 @@
  * Endpoints and settings for the Models Discover dialog.
  */
 
-/** transformers model catalog used as the default model list. Online-only source; the discover feature requires an internet connection anyway. */
-export const MODELS_DISCOVER_CATALOG_URL = 'https://transformers/v1/catalog.json';
+/** Glory model catalog used as the default model list. Online-only source; the discover feature requires an internet connection anyway. */
+export const MODELS_DISCOVER_CATALOG_URL = 'https://glory-ui/v1/catalog.json';
 
 /**
  * Catalog repos fetched in parallel per batch; small on purpose so the HF API
