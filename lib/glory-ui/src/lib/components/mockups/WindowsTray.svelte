@@ -1,8 +1,8 @@
 <!--
-	Transformers for Windows' tray flyout, measured off a screenshot of the app (Morgan's build, November 2026; Windows 11
+	Glory for Windows' tray flyout, measured off a screenshot of the app (Morgan's build, November 2026; Windows 11
 	dark at 200%, so every size here is half the screenshot's pixels): the icon with settings and quit; the Models card,
 	a fixed height that clips its list, with the installed models (a chip, the name, tags for size, quant, vision and
-	file size, and folder, delete and run) and, under "Browse more", transformers's catalog with each maker's logo (the
+	file size, and folder, delete and run) and, under "Browse more", Glory's catalog with each maker's logo (the
 	macOS app's ModelLogos); the Hugging Face search; and the server's status with its build. The catalog's lines come
 	without the app's stray Markdown asterisks. `card` draws the Models card alone, for a close-up. `view="details"`
 	shows a model's page in the card instead (after the 0.13 release notes' screenshot): its sizes, and its versions with
@@ -59,7 +59,7 @@
 		{ fit: 'yes', label: 'Balanced', quant: 'Q4_K_M', size: '14.5 GB' }
 	] as const;
 
-	// small and medium models from transformers's catalog
+	// small and medium models from Glory's catalog
 	const installed = [
 		{ name: 'Gemma 4', size: '4.59 GB', tags: ['E4B', 'Q4_K_M'] },
 		{ name: 'LFM 3 Omni', size: '1.8 GB', tags: ['2B', 'Q8_0'] }

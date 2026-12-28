@@ -1,4 +1,4 @@
-// mockups of the native apps' UIs, as the brand's communications draw them: Transformers for Mac's menu and Transformers for
+// mockups of the native apps' UIs, as the brand's communications draw them: Glory for Mac's menu and Transformers for
 // Windows' tray flyout
 export {
   default as MacMenu,

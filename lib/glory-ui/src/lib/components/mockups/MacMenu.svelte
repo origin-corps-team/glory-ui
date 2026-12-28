@@ -1,10 +1,10 @@
 <!--
-	Transformers for Mac's menu (0.47), rebuilt from its source (origin-corps-team/Transformers-macOS, Transformers/Menu: Layout, Theme, HeaderView,
+	Glory for Mac's menu (0.47), rebuilt from its source (origin-corps-team/Transformers-macOS, Glory/Menu: Layout, Theme, HeaderView,
 	ModelItemView, CatalogItemView, BrowseModelsRow, FooterView) in light mode, every size in points as the app sets it:
 	300 wide, rows inset 5 then 8, 40-point model rows with a 28-point round icon, 13 and 11-point system type at 85,
 	45 and 32% black. The header with the server's dot and address (and, with `network`, the QR code for phones), the
 	installed models with their chips, Recommended for your Mac, Browse models, and the version with Settings and
-	Quit. The models are small and medium ones from transformers's catalog; their logos are the app's own ModelLogos.
+	Quit. The models are small and medium ones from Glory's catalog; their logos are the app's own ModelLogos.
 	`installed` and `recommended` replace the rows (none installed is the first launch, with a grey dot), and
 	`downloading` shows the first recommended row's download in progress. Under a `.dark` ancestor it takes macOS's
 	dark menu material. `annotate` pins a page's own marks (numbered callouts) to the menu's edge, level with the part
@@ -150,7 +150,7 @@
 
 <div class="menu">
 	<div class="row header">
-		<p class="name">Transformers <i class={['dot', { idle: installed.length === 0 }]}></i></p>
+		<p class="name">Glory <i class={['dot', { idle: installed.length === 0 }]}></i></p>
 
 		<p class="actions">
 			<span class="anchor">{@render mark('address', 'left')}{host}</span>
@@ -200,7 +200,7 @@
 	<i class="separator"></i>
 
 	<div class="row footer">
-		<span>0.47.0<span class="tertiary"> · transformers b12110</span></span>
+		<span>0.47.0<span class="tertiary"> · glory b12110</span></span>
 
 		<span class="buttons"><span>Settings</span><span>Quit</span></span>
 	</div>

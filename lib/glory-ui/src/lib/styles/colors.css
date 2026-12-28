@@ -1,6 +1,6 @@
 /*
  * The brand's colours, for everything it makes: the logo, posts and posters, boards, swag and the site.
- * The transformers web UI's design system starts from these same values and adds what only the interface needs:
+ * The Glory UI's design system starts from these same values and adds what only the interface needs:
  * status colours, translucent whites and blacks, and its type and length scales. The names here match the
  * design system's, so it can take them from this file unchanged.
  */
@@ -34,8 +34,8 @@
 	--sand-400: oklch(0.72 0.025 76);
 	--sand-900: oklch(0.272 0.013 72);
 
-	/* the day sky and the night sky, from transformers's light and dark hero, and cinder, the one accent orange: the .cpp
-	   of the transformers logotype (#ee6c1e). For shapes, figures and accents, never for status */
+	/* the day sky and the night sky, from Glory's light and dark hero, and cinder, the one accent orange: the .cpp
+	   of the Glory logotype (#ee6c1e). For shapes, figures and accents, never for status */
 	--art-day-sky: oklch(0.78 0.075 245);
 	--art-night-sky: oklch(0.33 0.07 256);
 	--art-cinder: oklch(0.68 0.18 46);

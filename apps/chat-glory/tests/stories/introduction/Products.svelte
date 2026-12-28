@@ -79,7 +79,7 @@
 		</header>
 
 		<div class="app rounded-lg bg-(--surface-lifted) elevated-control">
-			<h3>Transformers for Mac</h3>
+			<h3>Glory for Mac</h3>
 
 			<span class="repo">&#xE002;origin-corps-team/Transformers-macOS</span>
 
@@ -87,7 +87,7 @@
 		</div>
 
 		<div class="app rounded-lg bg-(--surface-lifted) elevated-control">
-			<h3>Transformers for Windows</h3>
+			<h3>Glory for Windows</h3>
 
 			<span class="repo">&#xE002;origin-corps-team/Transformers-Windows</span>
 

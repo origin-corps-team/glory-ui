@@ -1,5 +1,5 @@
 // Geometry of the upstream icon drawing kept for the brand stories (600 x 600). The shipped app icon is
-// the local Transformers mark in lib/glory-ui assets/brand/icon-light.svg; these stories still draw the old geometry.
+// the local Glory mark in lib/glory-ui assets/brand/icon-light.svg; these stories still draw the old geometry.
 // Everything the logo page draws is derived from these numbers.
 
 export type Pt = [number, number];

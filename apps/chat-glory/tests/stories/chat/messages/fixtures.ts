@@ -133,7 +133,7 @@ export const systemMessage = createMessage({
 
 export const systemLongMessage = createMessage({
 	content: [
-		'You are a senior software engineer helping with the transformers web UI.',
+		'You are a senior software engineer helping with the Glory UI.',
 		'',
 		'## Rules',
 		'',
