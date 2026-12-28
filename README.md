@@ -1,4 +1,4 @@
-# Transformers UI
+# Glory-UI
 
 The UI of transformers: the packages in `lib` and the apps built on them.
 
