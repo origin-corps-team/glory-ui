@@ -1,4 +1,4 @@
-# @origin-corps-team/glory-demo
+# @origin-corps/glory-demo
 
 Scripted demo videos of the Glory frontend apps, for pull requests and docs: a Playwright script drives the app like a person, and the harness records it and renders an mp4 with an animated GIF preview. It lives in this repository at `lib/demo`. It is a private package, not published to npm: an app in this repo adds it as a local dependency and imports it by name.
 
@@ -23,14 +23,14 @@ Playwright is only a type here: the app passes in its page and test, so the harn
 Add it to the app's `devDependencies` as a local package, which npm links to this folder, so no copy is installed and nothing is published:
 
 ```json
-"@origin-corps-team/glory-demo": "file:../../lib/demo"
+"@origin-corps/glory-demo": "file:../../lib/demo"
 ```
 
-Then import it by name: `@origin-corps-team/glory-demo` for the fixtures' parts (`Demo`, `prepareDemoPage`, `recordDemo`) and `@origin-corps-team/glory-demo/cli` for `runDemoCli`. Node runs its TypeScript sources directly, through the link.
+Then import it by name: `@origin-corps/glory-demo` for the fixtures' parts (`Demo`, `prepareDemoPage`, `recordDemo`) and `@origin-corps/glory-demo/cli` for `runDemoCli`. Node runs its TypeScript sources directly, through the link.
 
-An app has a `demo/` folder with three files ([Glory UI's](../../apps/chat-glory/demo/README.md) is the example):
+An app has a `demo/` folder with three files ([Glory UI's](../../apps/chat/demo/README.md) is the example):
 
-- **`helpers.ts`**: a Playwright `test` with a `demo` fixture and a `page` fixture that sets the scene. The page fixture calls `prepareDemoPage(page, testInfo)` before the page loads, then `recordDemo(page, testInfo, options, () => use(page))` once the app is ready. `options` names `@origin-corps-team/glory-brand`'s folder, whether the page is dark, and where the videos go.
+- **`helpers.ts`**: a Playwright `test` with a `demo` fixture and a `page` fixture that sets the scene. The page fixture calls `prepareDemoPage(page, testInfo)` before the page loads, then `recordDemo(page, testInfo, options, () => use(page))` once the app is ready. `options` names `@origin-corps/glory-brand`'s folder, whether the page is dark, and where the videos go.
 - **`playwright.config.ts`**: the servers the app needs. `demo:pr` passes `DEMO_UI_DIR` (the PR's checkout of the app), `DEMO_UI_PORT` and `DEMO_STORYBOOK_PORT` to it.
 - **`cli.ts`**: `runDemoCli({ demoDir, dir, commands, linkNodeModules })`, with the app's own commands beside `pr` and `docs`.
 
@@ -126,7 +126,7 @@ await demo.zoomOut();
 
 ## The render
 
-A video is not the raw screencast. The app sits in a rounded window on a ground of the Transformers brand (the day sky, or the night sky for a dark recording), a phone's viewport gets a phone's rounder corners, and captions are chips under the window, in OriginSans. `demo.zoom` moves a camera over the whole stage, with eased moves and motion blur: the window itself comes closer, with its corners and the ground round it, and the app is not cropped inside a fixed window. The grounds, the fonts and the lockup come from `@origin-corps-team/glory-brand`, which the app depends on, and sizes follow the brand's grid (u = the short side / 24, a margin of 2u).
+A video is not the raw screencast. The app sits in a rounded window on a ground of the Transformers brand (the day sky, or the night sky for a dark recording), a phone's viewport gets a phone's rounder corners, and captions are chips under the window, in OriginSans. `demo.zoom` moves a camera over the whole stage, with eased moves and motion blur: the window itself comes closer, with its corners and the ground round it, and the app is not cropped inside a fixed window. The grounds, the fonts and the lockup come from `@origin-corps/glory-brand`, which the app depends on, and sizes follow the brand's grid (u = the short side / 24, a margin of 2u).
 
 | Variable             | Values                                    | Default                                |
 | -------------------- | ----------------------------------------- | -------------------------------------- |

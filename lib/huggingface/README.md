@@ -1,18 +1,18 @@
 # Transformers Hugging Face
 
-`@origin-corps-team/glory-huggingface` gives an app that runs in the browser, with no server of its own, a Hugging Face account: signing in, and sharing a conversation to a dataset as an [agent trace](https://huggingface.co/docs/hub/agent-traces).
+`@origin-corps/glory-huggingface` gives an app that runs in the browser, with no server of its own, a Hugging Face account: signing in, and sharing a conversation to a dataset as an [agent trace](https://huggingface.co/docs/hub/agent-traces).
 
 It knows no app. The app says who it is, hands over what to share, and decides where the components show.
 
 | Entry                                | What it holds                                                                                                                                                                                  |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@origin-corps-team/glory-huggingface`        | Plain TypeScript, no dependencies: "Sign in with Hugging Face" (OAuth with PKCE and dynamic client registration, `HfOAuthSignIn`) and the Hub calls (`whoAmI`, `listDatasets`, `uploadTrace`). |
-| `@origin-corps-team/glory-huggingface/svelte` | The account as Svelte state (`HfAccount`) and the components that show it, built on `@origin-corps-team/glory-ui`: `HfAccountPanel`, `HfShareDialog`, `HfLogo`.                                         |
+| `@origin-corps/glory-huggingface`        | Plain TypeScript, no dependencies: "Sign in with Hugging Face" (OAuth with PKCE and dynamic client registration, `HfOAuthSignIn`) and the Hub calls (`whoAmI`, `listDatasets`, `uploadTrace`). |
+| `@origin-corps/glory-huggingface/svelte` | The account as Svelte state (`HfAccount`) and the components that show it, built on `@origin-corps/glory-ui`: `HfAccountPanel`, `HfShareDialog`, `HfLogo`.                                         |
 
 ## Use
 
 ```ts
-import { HfAccount } from '@origin-corps-team/glory-huggingface/svelte';
+import { HfAccount } from '@origin-corps/glory-huggingface/svelte';
 
 export const account = new HfAccount({
 	callbackUrl: () => new URL('/', window.location.origin).href,
@@ -32,7 +32,7 @@ if (outcome?.closeWindow) window.close();
 
 ```svelte
 <script lang="ts">
-	import { HfAccountPanel, HfShareDialog } from '@origin-corps-team/glory-huggingface/svelte';
+	import { HfAccountPanel, HfShareDialog } from '@origin-corps/glory-huggingface/svelte';
 </script>
 
 <!-- who is signed in, or the two ways to sign in: a button, or a pasted access token -->

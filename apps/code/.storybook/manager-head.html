@@ -1,0 +1,88 @@
+<!--
+	Old links keep working: stories that moved redirect to where they are now (the brand pages that became the library's
+	foundations, the old UI section, split into the library's Glory UI group and the app's App group, and the app's own
+	stories, which left the old chat group behind), and a link to a story that no longer exists opens Storybook's
+	start page instead of the "Couldn't find story" error.
+-->
+<script>
+	(function () {
+		var match = location.search.match(/[?&]path=\/(story|docs)\/([^&]+)/);
+
+		if (!match) return;
+
+		var id = decodeURIComponent(match[2]);
+
+		// moved stories, old id: new id
+		var moved = {
+			'brand-colors-primitives--primitives': 'chat-glory-foundations-colors--primitives',
+			'brand-logo-app-icons--splash-screens': 'app-foundations-brand--splash-screens',
+			'brand-logo-usage--splash-screens': 'app-foundations-brand--splash-screens',
+			'introduction-design-guidelines--docs': 'agents-design-guidelines--docs'
+		};
+
+		// renamed groups, old id prefix: new id prefix, the first that matches wins (the UI section, split in two)
+		var renamed = [
+			[
+				'ui-blocks-chat-chatscreen-chatscreenform-accessibility',
+				'app-chat-chatform-chatscreenform-accessibility'
+			],
+			[
+				'ui-blocks-chat-chatmessagestatistics-accessibility',
+				'app-chat-chatmessages-chatmessagestatistics-accessibility'
+			],
+			['ui-blocks-chat-chatscreen-chatattachments-', 'app-chat-chatattachments-'],
+			['ui-blocks-chat-chatscreen-chatform-', 'app-chat-chatform-'],
+			['ui-blocks-chat-chatscreen-chatmessages-', 'app-chat-chatmessages-'],
+			['ui-blocks-chat-chatscreen-chattabs-', 'app-chat-chattabs-'],
+			['ui-blocks-chat-chatscreen-', 'app-chat-chatscreen-'],
+			['ui-blocks-content-syntaxhighlightedcode', 'chat-glory-app-components-syntaxhighlightedcode'],
+			['ui-blocks-app-pwarefreshalert', 'app-pwa-pwarefreshalert'],
+			['ui-blocks-app-serversplash', 'app-servers-serversplash'],
+			['ui-blocks-app-scrollcarousel', 'app-misc-scrollcarousel'],
+			['ui-blocks-', 'app-'],
+			['ui-actions-actionicon', 'chat-glory-app-components-actionicon'],
+			['ui-actions-', 'chat-glory-components-actions-'],
+			['ui-display-', 'chat-glory-components-display-'],
+			['ui-forms-', 'chat-glory-components-forms-'],
+			['ui-navigation-', 'chat-glory-components-navigation-'],
+			['ui-overlays-', 'chat-glory-components-overlays-'],
+			['ui-foundations-brand', 'app-foundations-brand'],
+			['ui-foundations-safe-areas', 'app-foundations-safe-areas'],
+			['ui-foundations-', 'chat-glory-foundations-'],
+			['ui-patterns-actionicon', 'chat-glory-app-components-actionicon'],
+			['ui-patterns-searchinput', 'chat-glory-app-components-searchinput'],
+			['ui-patterns-glasskey', 'app-actions-glasskey'],
+			['ui-patterns-infobadges', 'app-badges-infobadges'],
+			['ui-patterns-dialogconfirmation', 'app-dialogs-dialogconfirmation'],
+			['ui-patterns-inputwithsuggestions', 'app-forms-inputwithsuggestions'],
+			['ui-patterns-keyvaluepairs', 'app-forms-keyvaluepairs'],
+			['ui-patterns-', 'app-misc-'],
+			['transformers-chat-', 'app-']
+		];
+
+		function go(to) {
+			var url =
+				location.pathname +
+				(to ? '?path=/' + (/--docs$/.test(to) ? 'docs' : 'story') + '/' + to : '');
+
+			if (url !== location.pathname + location.search) location.replace(url);
+		}
+
+		if (moved[id]) return go(moved[id]);
+
+		for (var i = 0; i < renamed.length; i++) {
+			if (id.indexOf(renamed[i][0]) === 0)
+				return go(renamed[i][1] + id.slice(renamed[i][0].length));
+		}
+
+		// any other id: open the start page if the story is gone
+		fetch('./index.json')
+			.then(function (response) {
+				return response.json();
+			})
+			.then(function (index) {
+				if (!index.entries || !index.entries[id]) go('');
+			})
+			.catch(function () {});
+	})();
+</script>

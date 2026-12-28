@@ -1,13 +1,13 @@
 {
-	"name": "@origin-corps-team/glory-huggingface",
+	"name": "@origin-corps/glory-huggingface",
 	"version": "0.1.0",
 	"private": true,
 	"description": "A Hugging Face account for Glory frontend apps: sign in from the browser and share conversations as agent traces.",
-	"homepage": "https://github.com/origin-corps-team/glory-ui/tree/master/lib/huggingface",
+	"homepage": "https://github.com/origin-corps/glory-ui/tree/master/lib/huggingface",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/origin-corps-team/glory-ui.git",
+		"url": "git+https://github.com/origin-corps/glory-ui.git",
 		"directory": "lib/huggingface"
 	},
 	"type": "module",
@@ -24,12 +24,12 @@
 		"test": "vitest --run"
 	},
 	"peerDependencies": {
-		"@origin-corps-team/glory-ui": "^0.7.0",
+		"@origin-corps/glory-ui": "^0.7.0",
 		"@lucide/svelte": "^1.0.0",
 		"svelte": "^5.0.0"
 	},
 	"peerDependenciesMeta": {
-		"@origin-corps-team/glory-ui": {
+		"@origin-corps/glory-ui": {
 			"optional": true
 		},
 		"@lucide/svelte": {

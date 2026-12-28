@@ -1,0 +1,33 @@
+{
+	"name": "@origin-corps/code-cli",
+	"version": "0.0.1",
+	"description": "npx @origin-corps/code-cli: runs Glory UI, the chat app for transformers. Same as npx @origin-corps/code.",
+	"keywords": [
+		"transformers",
+		"glory-server",
+		"llm",
+		"chat",
+		"local-ai"
+	],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/origin-corps/glory-ui.git",
+		"directory": "apps/chat/alias"
+	},
+	"homepage": "https://github.com/origin-corps/glory-ui/tree/master/apps/chat#readme",
+	"bugs": "https://github.com/origin-corps/glory-ui/issues",
+	"type": "module",
+	"bin": {
+		"code": "cli.js"
+	},
+	"files": [
+		"cli.js"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"dependencies": {
+		"@origin-corps/code": "0.4.0"
+	}
+}

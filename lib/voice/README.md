@@ -1,14 +1,14 @@
-# @origin-corps-team/glory-voice
+# @origin-corps/glory-voice
 
 Transformers Voice, the voice input of Glory UI, as a package: it records the microphone, shows its level as it goes, and
 turns speech into text through glory-server, live while the user speaks and once more over the whole recording when
 they stop. It also writes dictated text into a text field around what the user types. It has no UI and no
-dependencies; Glory UI (`@origin-corps-team/glory-ui/voice`) draws the voice parts. It lives in this repository at `lib/voice`.
+dependencies; Glory UI (`@origin-corps/glory-ui/voice`) draws the voice parts. It lives in this repository at `lib/voice`.
 
 ## Use
 
 ```ts
-import { createDictation, startVoiceSession } from "@origin-corps-team/glory-voice";
+import { createDictation, startVoiceSession } from "@origin-corps/glory-voice";
 
 const server = {
   resolveUrl: (path: string) => new URL(path, "http://localhost:8080/").toString(),
@@ -37,7 +37,7 @@ textarea.oninput = dictation.edited;
 await dictation.finish(await session.stop());
 ```
 
-In a Svelte app, `VoiceRecorder` from `@origin-corps-team/glory-voice/svelte` holds the same session as runes: `levels`,
+In a Svelte app, `VoiceRecorder` from `@origin-corps/glory-voice/svelte` holds the same session as runes: `levels`,
 `liveText`, `quiet` and `status` for a component to show.
 
 ## What is in it
@@ -54,7 +54,7 @@ In a Svelte app, `VoiceRecorder` from `@origin-corps-team/glory-voice/svelte` ho
 
 ## What the app keeps
 
-Glory UI (`apps/chat-glory`) is the first app on it. It keeps:
+Glory UI (`apps/chat`) is the first app on it. It keeps:
 
 - **The server and settings:** `VoiceService` turns its Voice settings and active server into the session's options.
 - **Which model transcribes:** `resolveVoiceMode`, from the models the server has.
@@ -69,6 +69,6 @@ npm test          # unit tests
 npm run prepack   # build dist/ and lint the package
 ```
 
-Glory UI does not need a build of this package: it compiles `src/` directly, through the `@origin-corps-team/glory-voice`
+Glory UI does not need a build of this package: it compiles `src/` directly, through the `@origin-corps/glory-voice`
 aliases in its `vite.config.ts` and paths in its `tsconfig.json`. Its client tests cover what needs a browser
 (recording, the recorder in a component).

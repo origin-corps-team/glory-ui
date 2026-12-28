@@ -1,13 +1,13 @@
 {
-	"name": "@origin-corps-team/glory-demo",
+	"name": "@origin-corps/glory-demo",
 	"version": "0.1.0",
 	"private": true,
 	"description": "Scripted demo videos of Glory frontend apps, for pull requests and docs.",
-	"homepage": "https://github.com/origin-corps-team/glory-ui/tree/master/lib/demo",
+	"homepage": "https://github.com/origin-corps/glory-ui/tree/master/lib/demo",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/origin-corps-team/glory-ui.git",
+		"url": "git+https://github.com/origin-corps/glory-ui.git",
 		"directory": "lib/demo"
 	},
 	"type": "module",

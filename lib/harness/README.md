@@ -1,4 +1,4 @@
-# @origin-corps-team/glory-harness
+# @origin-corps/glory-harness
 
 Transformers Harness, the agentic loop of Glory UI, as a package: it streams a turn, runs the tools the model called, gives it the results, and repeats until the model answers without a tool call. It is headless TypeScript with no UI, no DOM and no dependencies, so the same loop runs in a browser, in Node and in a worker. It lives in this repository at `lib/harness`.
 
@@ -7,7 +7,7 @@ It talks to glory-server's chat completions endpoint (`/v1/chat/completions`) an
 ## Use
 
 ```ts
-import { createHarness, createOpenAIClient, type Tool } from "@origin-corps-team/glory-harness";
+import { createHarness, createOpenAIClient, type Tool } from "@origin-corps/glory-harness";
 
 const harness = createHarness(createOpenAIClient({ baseUrl: "http://localhost:8080" }));
 
@@ -49,7 +49,7 @@ An app can put another loop behind the same `Harness` interface. What sits above
 A run's steps also read as an agent trace: what each tool call did, in plain words. That part is headless too, so any app on the harness can show the same lines.
 
 ```ts
-import { createTracePhraser, formatToolCallLine, groupToolCallRuns } from "@origin-corps-team/glory-harness";
+import { createTracePhraser, formatToolCallLine, groupToolCallRuns } from "@origin-corps/glory-harness";
 
 const { describeToolCall, summarizeToolCalls, describeToolActivity } = createTracePhraser();
 
@@ -65,7 +65,7 @@ describeToolActivity(steps, true);                                            //
 
 ## What the app keeps
 
-Glory UI (`apps/chat-glory`) is the first app on it. Its agentic store gives the harness:
+Glory UI (`apps/chat`) is the first app on it. Its agentic store gives the harness:
 
 - **An inference client:** its own chat service, which knows the servers, the settings and how to resume a stream.
 - **The tools:** built-in tools, glory-server tools and MCP tools, each behind the permission gate.
@@ -80,4 +80,4 @@ npm test          # unit tests
 npm run prepack   # build dist/ and lint the package
 ```
 
-Glory UI does not need a build of this package: it compiles `src/` directly, through the `@origin-corps-team/glory-harness` alias in its `vite.config.ts`.
+Glory UI does not need a build of this package: it compiles `src/` directly, through the `@origin-corps/glory-harness` alias in its `vite.config.ts`.

@@ -467,7 +467,7 @@ export async function runDemoCli(demoApp: DemoApp): Promise<void> {
 
   if (existsSync(envFile)) process.loadEnvFile(envFile);
 
-  REPO = process.env.DEMO_GITHUB_REPO ?? "origin-corps-team/glory-ui";
+  REPO = process.env.DEMO_GITHUB_REPO ?? "origin-corps/glory-ui";
 
   const [command, ...args] = process.argv.slice(2);
   const trustIndex = args.indexOf("--trust");
