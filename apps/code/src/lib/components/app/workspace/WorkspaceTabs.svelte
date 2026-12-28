@@ -15,17 +15,10 @@
 	import { backgroundTasksStore, conversationsStore } from '#lib/stores/index.ts';
 	import { ToolsService } from '#lib/services/tools.service.ts';
 	import { BuiltInTool } from '#lib/enums/index.ts';
-	import {
-		ChevronsLeft,
-		ChevronsRight,
-		Files,
-		GitCompare,
-		Loader as TaskIcon,
-		MessageCircle
-	} from '@lucide/svelte';
+	import { ChevronsLeft, ChevronsRight, Files, GitCompare, Loader as TaskIcon } from '@lucide/svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 
-	type TabId = 'changes' | 'files' | 'side-chat' | 'tasks';
+	type TabId = 'changes' | 'files' | 'tasks';
 
 	interface TabDef {
 		id: TabId;
@@ -36,7 +29,6 @@
 	const TABS: TabDef[] = [
 		{ icon: GitCompare, id: 'changes', label: 'Changes' },
 		{ icon: Files, id: 'files', label: 'Files' },
-		{ icon: MessageCircle, id: 'side-chat', label: 'Side chat' },
 		{ icon: TaskIcon, id: 'tasks', label: 'Background tasks' }
 	];
 
@@ -135,10 +127,6 @@
 			// storage denied: the width stays for this session only
 		}
 	}
-
-	function openSideChat() {
-		void conversationsStore.openNewChat({ inNewTab: true });
-	}
 </script>
 
 <!-- the collapsed strip: an edge button like Claude Code's panel toggle -->
@@ -216,14 +204,6 @@
 						{/each}
 					</ul>
 				{/if}
-			{:else if active === 'side-chat'}
-				<button
-					class="rounded-md bg-accent px-3 py-1.5 text-caption"
-					onclick={openSideChat}
-					type="button"
-				>
-					Open a side chat in a new tab
-				</button>
 			{:else if active === 'tasks'}
 				{#if tasks.length === 0}
 					<p class="text-muted-foreground">No background tasks in this conversation.</p>

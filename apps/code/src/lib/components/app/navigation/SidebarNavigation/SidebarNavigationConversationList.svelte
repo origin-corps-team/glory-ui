@@ -3,6 +3,7 @@
 	import SidebarNavigationDropZone from './SidebarNavigationDropZone.svelte';
 	import SidebarNavigationGroupSection from './SidebarNavigationGroupSection.svelte';
 	import SidebarNavigationSectionHeading from './SidebarNavigationSectionHeading.svelte';
+	import SidebarNavigationProjects from './SidebarNavigationProjects.svelte';
 	import SidebarNavigationSelectionBar from './SidebarNavigationSelectionBar.svelte';
 	import SidebarNavigationShowMore from './SidebarNavigationShowMore.svelte';
 	import * as Collapsible from '@origin-corps/glory-ui/ui/collapsible';
@@ -237,7 +238,8 @@
 						items={section.items}
 					/>
 				{:else}
-					{@render recentSection()}
+					<!-- the code app works in folders: Projects replaces the recent list -->
+					<SidebarNavigationProjects />
 				{/if}
 			</div>
 		{/each}

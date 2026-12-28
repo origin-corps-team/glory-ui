@@ -6,6 +6,7 @@
  * warming. No reactive state; consumed by chatStore and its managers.
  */
 
+import { resolveRequestTarget } from '#lib/services/api-model.service.ts';
 import { dropIncompleteToolCalls } from '../utils/incomplete-tool-calls';
 import {
 	API_CHAT,
@@ -1356,9 +1357,14 @@ export class ChatService {
 				ChatService.saveStreamState(conversationId, 0, options.model ?? null);
 			}
 
-			const response = await fetch(API_CHAT.COMPLETIONS, {
+			const target = resolveRequestTarget(requestBody.model as string | undefined, (k) =>
+				settingsStore.getConfig(k as never)
+			);
+			const response = await fetch(target?.url ?? API_CHAT.COMPLETIONS, {
 				body: JSON.stringify(requestBody),
-				headers,
+				headers: target
+					? { ...target.headers, ...(target.external ? {} : headers) }
+					: headers,
 				method: 'POST',
 				signal
 			});

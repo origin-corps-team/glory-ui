@@ -20,7 +20,10 @@ import {
 } from '#lib/constants/index.ts';
 import { ReasoningEffort, ServerModelSource, ServerModelStatus } from '#lib/enums/index.ts';
 import { HuggingFaceService } from '#lib/services/huggingface.service.ts';
+import { readApiModelConfig } from '#lib/services/api-model.service.ts';
 import { ModelsService } from '#lib/services/models.service.ts';
+// direct import, not via the barrel, to avoid circular deps
+import { settingsStore } from '#lib/stores/settings/index.svelte.ts';
 // direct imports between stores, not via the barrel, to avoid circular deps
 import { conversationsStore } from '#lib/stores/conversations/index.svelte.ts';
 import { serverStore } from '#lib/stores/glory-server.svelte.ts';
@@ -680,7 +683,7 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 			parsed: ModelsService.parseModelId(item.id)
 		}));
 
-		return (
+		const built = (
 			entries
 				// a models dir can still name an entry after a projector file, which is
 				// no loadable model
@@ -723,6 +726,29 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 					};
 				})
 		);
+
+		// a model the user named in Settings joins the picker beside the server's
+		const external = readApiModelConfig((k) => settingsStore.getConfig(k as never));
+
+		if (external) {
+			built.push({
+				aliases: [],
+				capabilities: ['completion'],
+				contextLength: undefined,
+				description: undefined,
+				details: undefined,
+				draftSidecars: [],
+				id: external.id,
+				meta: null,
+				modalities: undefined as never,
+				model: external.id,
+				name: external.name,
+				parsedId: ModelsService.parseModelId(external.id),
+				tags: []
+			} as (typeof built)[number]);
+		}
+
+		return built;
 	}
 	/** Fetch models in MODEL mode (single model, standard OpenAI-compatible). */
 	private async fetchModelModeInternal(): Promise<ModelOption[]> {

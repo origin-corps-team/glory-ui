@@ -36,7 +36,7 @@ export function readApiModelConfig(settings: (key: string) => unknown): ApiModel
 }
 
 /** `https://host/v1` or `https://host` both reach `.../chat/completions`. */
-function completionsUrl(base: string): string {
+export function completionsUrl(base: string): string {
 	const trimmed = base.replace(/\/+$/, '');
 
 	return trimmed.endsWith('/chat/completions') ? trimmed : `${trimmed}/chat/completions`;
@@ -92,4 +92,41 @@ export async function probeApiModel(config: ApiModelConfig, signal?: AbortSignal
 
 		return { message: `Could not reach the gateway: ${message}`, ok: false };
 	}
+}
+
+/**
+ * Where a request for `model` goes, and with what headers.
+ *
+ * The configured API model answers on its own gateway, keyed with its own
+ * API key; every other model goes to glory-server on the app's origin, where
+ * the page's own auth headers apply. Callers spread `headers` over their usual
+ * ones only when `external` is set (the gateway does not know glory-server's
+ * headers).
+ */
+export interface RequestTarget {
+	url: string;
+	headers: Record<string, string>;
+	external: boolean;
+}
+
+export function resolveRequestTarget(
+	model: string | undefined,
+	settings: (key: string) => unknown
+): RequestTarget | null {
+	const config = readApiModelConfig(settings);
+
+	if (!config) return null;
+
+	// the external model is matched by its id; a display-name match counts too,
+	// so a picker that sends the shown name still reaches the gateway
+	if (model !== config.id && model !== config.name) return null;
+
+	return {
+		external: true,
+		headers: {
+			'Content-Type': 'application/json',
+			...(config.key ? { Authorization: `Bearer ${config.key}` } : {})
+		},
+		url: completionsUrl(config.url)
+	};
 }

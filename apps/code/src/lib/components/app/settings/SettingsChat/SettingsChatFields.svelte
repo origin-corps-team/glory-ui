@@ -4,8 +4,10 @@
 	import * as RadioGroup from '@origin-corps/glory-ui/ui/radio-group';
 	import * as Select from '@origin-corps/glory-ui/ui/select';
 	import { Switch } from '@origin-corps/glory-ui/ui/switch';
+	import { Button } from '@origin-corps/glory-ui/ui/button';
 	import { Textarea } from '@origin-corps/glory-ui/ui/textarea';
 	import { FlaskConical, RotateCcw } from '@lucide/svelte';
+	import { probeApiModel, readApiModelConfig } from '#lib/services/api-model.service.ts';
 	import {
 		SettingsChatParameterSourceIndicator,
 		SettingsInfoTooltip
@@ -30,6 +32,30 @@
 	}
 
 	let { fields, localConfig, onConfigChange, onThemeChange }: Props = $props();
+
+	// API model check: probe the gateway with the four fields as they are now
+	let apiModelProbing = $state(false);
+	let apiModelResult: { message: string; ok: boolean } | null = $state(null);
+
+	async function checkApiModel() {
+		const config = readApiModelConfig((k) => localConfig[k as never]);
+
+		if (!config) {
+			apiModelResult = { message: 'Fill the model ID and the gateway URL first.', ok: false };
+
+			return;
+		}
+
+		apiModelProbing = true;
+		apiModelResult = null;
+
+		try {
+			apiModelResult = await probeApiModel(config);
+		} finally {
+			apiModelProbing = false;
+		}
+	}
+
 
 	const fieldDefaults = useSettingsFieldDefaults(() => localConfig);
 	let currentModelParams = $derived(fieldDefaults.serverDefaults);
@@ -100,6 +126,30 @@
 					<p class="mt-1 text-caption text-muted-foreground">
 						{@html field.help || SETTING_CONFIG_INFO[field.key]}
 					</p>
+				{/if}
+
+				{#if field.key === SETTINGS_KEYS.API_MODEL_KEY}
+					<div class="mt-2 flex items-center gap-2">
+						<Button
+							disabled={apiModelProbing}
+							onclick={checkApiModel}
+							size="sm"
+							type="button"
+							variant="outline"
+						>
+							{apiModelProbing ? 'Checking…' : 'Check this model'}
+						</Button>
+
+						{#if apiModelResult}
+							<p
+								class={apiModelResult.ok
+									? 'text-caption text-green-600'
+									: 'text-caption text-destructive'}
+							>
+								{apiModelResult.message}
+							</p>
+						{/if}
+					</div>
 				{/if}
 			{:else if field.type === SettingsFieldType.TEXTAREA}
 				{#if field.label}

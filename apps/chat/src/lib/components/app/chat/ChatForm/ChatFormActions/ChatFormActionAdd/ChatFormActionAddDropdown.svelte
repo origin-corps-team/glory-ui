@@ -3,7 +3,7 @@
 	import * as DropdownMenu from '@origin-corps/glory-ui/ui/dropdown-menu';
 	import * as Tooltip from '@origin-corps/glory-ui/ui/tooltip';
 	import { cn } from '@origin-corps/glory-ui/utils';
-	import { File, Folder, MessageSquare, Plus } from '@lucide/svelte';
+	import { Code, File, Folder, MessageSquare, Plus } from '@lucide/svelte';
 	import {
 		ChatFormActionAddMcpServersSubmenu,
 		ChatFormActionAddToolsSubmenu
@@ -176,6 +176,19 @@
 					}}
 				/>
 			{/if}
+
+			<!-- the code workspace: same engine, plus the right-side panel and the full tool family -->
+			<DropdownMenu.Item
+				class="flex cursor-pointer items-center gap-2"
+				onclick={() => {
+					suppressCloseAutoFocus = true;
+					window.open('http://127.0.0.1:5181/', '_blank', 'noopener');
+				}}
+			>
+				<Code class={ICON_CLASS_DEFAULT} />
+
+				<span>Open Code Glory</span>
+			</DropdownMenu.Item>
 
 			<!-- the MCP servers while Enable MCP is on, with or without glory-server's agentic features -->
 			{#if toolsStore.isAvailable && mcpStore.isFeatureEnabled}

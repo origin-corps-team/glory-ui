@@ -214,6 +214,7 @@ export { default as ChatFormActionSubmit } from './ChatForm/ChatFormActions/Chat
  * model badge. Renders a dropdown on desktop and a bottom drawer on a phone.
  * Exposes an `open` method for programmatically opening the selector.
  */
+export { default as ChatFormActionEffortSlider } from './ChatForm/ChatFormActions/ChatFormActionEffortSlider.svelte';
 export { default as ChatFormActionReasoning } from './ChatForm/ChatFormActions/ChatFormActionReasoning.svelte';
 
 /**
