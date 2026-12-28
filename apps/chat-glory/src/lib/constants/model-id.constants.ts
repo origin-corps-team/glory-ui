@@ -93,5 +93,12 @@ export const MODEL_ID = {
 	WEIGHT_EXTENSION_REGEX: /\.(gguf|ggml)$/i
 };
 
+/**
+ * The weight-flavor prefix on a low-bit release, e.g. `Ternary-Bonsai-2.5-27B`,
+ * `Binary-Llama-3-8B`: the stripped/sign-flavor token the loader consumes, not
+ * part of the model's name. Display names drop it.
+ */
+export const WEIGHT_FLAVOR_PREFIX_REGEX = /^(?:ternary|binary)-/i;
+
 /** The org whose models transformers publishes: the model selector's trigger leaves its name out. */
 export const DEFAULT_MODEL_ORG = 'origin-corps-team';

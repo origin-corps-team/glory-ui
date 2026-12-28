@@ -14,7 +14,8 @@ import {
 	MODEL_REMOVE_BLOCKED_FALLBACK,
 	MODEL_REMOVE_BLOCKED_REASONS,
 	RECENT_MODEL_LIMIT,
-	RECENT_MODELS_LOCALSTORAGE_KEY
+	RECENT_MODELS_LOCALSTORAGE_KEY,
+	WEIGHT_FLAVOR_PREFIX_REGEX
 } from '#lib/constants/index.ts';
 import { ReasoningEffort, ServerModelSource, ServerModelStatus } from '#lib/enums/index.ts';
 import { HuggingFaceService } from '#lib/services/huggingface.service.ts';
@@ -590,11 +591,30 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 		}
 	}
 
+	/**
+	 * The name the composer and the model lists show for an entry.
+	 *
+	 * A server names a model by its path (e.g. `C:/models/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf`),
+	 * and a path in the composer tells nobody anything. Take the file stem and let the model-id
+	 * parser strip what only describes the file: quantization, parameter count, tags, the sidecar
+	 * token and the `Ternary-`/`Binary-` weight-flavor prefix (the same stripped token the loader
+	 * consumes). `Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf` reads `Bonsai-2.5`; an id the parser
+	 * cannot improve is left as its last path segment, and a display name the server sent that is
+	 * not a path is kept as sent.
+	 */
 	toDisplayName(id: string): string {
 		const segments = id.split(/\\|\//);
-		const candidate = segments.pop();
+		const candidate = (segments.pop() ?? id).trim() || id;
 
-		return candidate && candidate.trim().length > 0 ? candidate : id;
+		// a server-supplied display name (no path separator, no weight extension) is already a name
+		if (!/\.(gguf|ggml|quant)$/i.test(candidate)) return candidate;
+
+		const parsed = ModelsService.parseModelId(candidate);
+		const modelName = parsed.modelName?.replace(WEIGHT_FLAVOR_PREFIX_REGEX, '');
+
+		return modelName && modelName.trim().length > 0
+			? modelName
+			: candidate.replace(/\.(gguf|ggml|quant)$/i, '');
 	}
 
 	toggleFavorite(modelId: string): void {
