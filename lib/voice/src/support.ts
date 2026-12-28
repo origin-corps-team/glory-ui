@@ -19,7 +19,7 @@ export function isVoiceCaptureSupported(): boolean {
 
 /**
  * Why this page can't record at all, or null when it can: a reason no tap will fix. Browsers
- * only expose the microphone to a secure context, HTTPS or localhost, so a transformers-server
+ * only expose the microphone to a secure context, HTTPS or localhost, so a glory-server
  * opened over plain HTTP on the local network or over Tailscale can't record.
  */
 export function microphoneUnavailableReason(): string | null {

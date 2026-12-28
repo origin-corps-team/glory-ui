@@ -1,6 +1,6 @@
-# @origin-corps-team/transformers-demo
+# @origin-corps-team/glory-demo
 
-Scripted demo videos of the transformers frontend apps, for pull requests and docs: a Playwright script drives the app like a person, and the harness records it and renders an mp4 with an animated GIF preview. It lives in transformers at `ui/lib/demo`. It is a private package, not published to npm: an app in this repo adds it as a local dependency and imports it by name.
+Scripted demo videos of the transformers frontend apps, for pull requests and docs: a Playwright script drives the app like a person, and the harness records it and renders an mp4 with an animated GIF preview. It lives in this repository at `lib/demo`. It is a private package, not published to npm: an app in this repo adds it as a local dependency and imports it by name.
 
 - **PR demos** live in the PR description, as a `ts demo` code block.
 - **Docs demos** live in the storage target, under `scripts/docs/`.
@@ -23,14 +23,14 @@ Playwright is only a type here: the app passes in its page and test, so the harn
 Add it to the app's `devDependencies` as a local package, which npm links to this folder, so no copy is installed and nothing is published:
 
 ```json
-"@origin-corps-team/transformers-demo": "file:../../lib/demo"
+"@origin-corps-team/glory-demo": "file:../../lib/demo"
 ```
 
-Then import it by name: `@origin-corps-team/transformers-demo` for the fixtures' parts (`Demo`, `prepareDemoPage`, `recordDemo`) and `@origin-corps-team/transformers-demo/cli` for `runDemoCli`. Node runs its TypeScript sources directly, through the link.
+Then import it by name: `@origin-corps-team/glory-demo` for the fixtures' parts (`Demo`, `prepareDemoPage`, `recordDemo`) and `@origin-corps-team/glory-demo/cli` for `runDemoCli`. Node runs its TypeScript sources directly, through the link.
 
-An app has a `demo/` folder with three files ([Transformers UI's](../../apps/chat/demo/README.md) is the example):
+An app has a `demo/` folder with three files ([Glory UI's](../../apps/chat-glory/demo/README.md) is the example):
 
-- **`helpers.ts`**: a Playwright `test` with a `demo` fixture and a `page` fixture that sets the scene. The page fixture calls `prepareDemoPage(page, testInfo)` before the page loads, then `recordDemo(page, testInfo, options, () => use(page))` once the app is ready. `options` names `@origin-corps-team/transformers-brand`'s folder, whether the page is dark, and where the videos go.
+- **`helpers.ts`**: a Playwright `test` with a `demo` fixture and a `page` fixture that sets the scene. The page fixture calls `prepareDemoPage(page, testInfo)` before the page loads, then `recordDemo(page, testInfo, options, () => use(page))` once the app is ready. `options` names `@origin-corps-team/glory-brand`'s folder, whether the page is dark, and where the videos go.
 - **`playwright.config.ts`**: the servers the app needs. `demo:pr` passes `DEMO_UI_DIR` (the PR's checkout of the app), `DEMO_UI_PORT` and `DEMO_STORYBOOK_PORT` to it.
 - **`cli.ts`**: `runDemoCli({ demoDir, dir, commands, linkNodeModules })`, with the app's own commands beside `pr` and `docs`.
 
@@ -46,21 +46,21 @@ An app has a `demo/` folder with three files ([Transformers UI's](../../apps/cha
 
 `gh` is only needed for `demo:pr`, and `hf` only with the bucket below. Without them, the video stays in the app's `demo/videos/`.
 
-The page is recorded through Chromium's screencast at the device pixel ratio the app's config sets (2x in Transformers UI) and 60 fps, starting once the page has settled. The video is then rendered from those frames at 1920x1080, or 1080x1920 for a portrait viewport (see [The render](#the-render)).
+The page is recorded through Chromium's screencast at the device pixel ratio the app's config sets (2x in Glory UI) and 60 fps, starting once the page has settled. The video is then rendered from those frames at 1920x1080, or 1080x1920 for a portrait viewport (see [The render](#the-render)).
 
 ### Hugging Face bucket (videos, previews, scripts)
 
 The bucket must be public, since GitHub loads the preview from it:
 
 ```bash
-hf buckets create <owner>/transformers-ui-demos
+hf buckets create <owner>/chat-glory-demos
 ```
 
 Then set it in the app's `.env`:
 
 ```bash
-DEMO_STORAGE='hf://buckets/<owner>/transformers-ui-demos'
-DEMO_STORAGE_PUBLIC_URL='https://huggingface.co/buckets/<owner>/transformers-ui-demos/resolve'
+DEMO_STORAGE='hf://buckets/<owner>/chat-glory-demos'
+DEMO_STORAGE_PUBLIC_URL='https://huggingface.co/buckets/<owner>/chat-glory-demos/resolve'
 ```
 
 Layout: `videos/pr/<number>/<sha>.{mp4,gif,demo.ts}`, `videos/docs/<name>.{mp4,gif}` and `scripts/docs/*.demo.ts` (the docs scripts). Without `DEMO_STORAGE_PUBLIC_URL`, videos are uploaded but not linked in the PR. `DEMO_STORAGE='file:///some/dir'` stores them in a local folder instead.
@@ -126,7 +126,7 @@ await demo.zoomOut();
 
 ## The render
 
-A video is not the raw screencast. The app sits in a rounded window on a ground of the Transformers brand (the day sky, or the night sky for a dark recording), a phone's viewport gets a phone's rounder corners, and captions are chips under the window, in OriginSans. `demo.zoom` moves a camera over the whole stage, with eased moves and motion blur: the window itself comes closer, with its corners and the ground round it, and the app is not cropped inside a fixed window. The grounds, the fonts and the lockup come from `@origin-corps-team/transformers-brand`, which the app depends on, and sizes follow the brand's grid (u = the short side / 24, a margin of 2u).
+A video is not the raw screencast. The app sits in a rounded window on a ground of the Transformers brand (the day sky, or the night sky for a dark recording), a phone's viewport gets a phone's rounder corners, and captions are chips under the window, in OriginSans. `demo.zoom` moves a camera over the whole stage, with eased moves and motion blur: the window itself comes closer, with its corners and the ground round it, and the app is not cropped inside a fixed window. The grounds, the fonts and the lockup come from `@origin-corps-team/glory-brand`, which the app depends on, and sizes follow the brand's grid (u = the short side / 24, a margin of 2u).
 
 | Variable             | Values                                    | Default                                |
 | -------------------- | ----------------------------------------- | -------------------------------------- |

@@ -4,7 +4,7 @@
  * sharing a conversation to a dataset as an agent trace.
  *
  * This entry is plain TypeScript: the OAuth flow and the Hub calls. The account as reactive
- * state and the components that show it are in @origin-corps-team/transformers-huggingface/svelte.
+ * state and the components that show it are in @origin-corps-team/glory-huggingface/svelte.
  * It knows no app: the app says who it is (HfAccountOptions) and hands over what to share.
  */
 

@@ -1,14 +1,14 @@
-# @origin-corps-team/transformers-voice
+# @origin-corps-team/glory-voice
 
-Transformers Voice, the voice input of Transformers UI, as a package: it records the microphone, shows its level as it goes, and
-turns speech into text through transformers-server, live while the user speaks and once more over the whole recording when
+Transformers Voice, the voice input of Glory UI, as a package: it records the microphone, shows its level as it goes, and
+turns speech into text through glory-server, live while the user speaks and once more over the whole recording when
 they stop. It also writes dictated text into a text field around what the user types. It has no UI and no
-dependencies; Transformers UI (`@origin-corps-team/transformers-ui/voice`) draws the voice parts. It lives in transformers at `ui/lib/voice`.
+dependencies; Glory UI (`@origin-corps-team/glory-ui/voice`) draws the voice parts. It lives in this repository at `lib/voice`.
 
 ## Use
 
 ```ts
-import { createDictation, startVoiceSession } from "@origin-corps-team/transformers-voice";
+import { createDictation, startVoiceSession } from "@origin-corps-team/glory-voice";
 
 const server = {
   resolveUrl: (path: string) => new URL(path, "http://localhost:8080/").toString(),
@@ -37,7 +37,7 @@ textarea.oninput = dictation.edited;
 await dictation.finish(await session.stop());
 ```
 
-In a Svelte app, `VoiceRecorder` from `@origin-corps-team/transformers-voice/svelte` holds the same session as runes: `levels`,
+In a Svelte app, `VoiceRecorder` from `@origin-corps-team/glory-voice/svelte` holds the same session as runes: `levels`,
 `liveText`, `quiet` and `status` for a component to show.
 
 ## What is in it
@@ -46,7 +46,7 @@ In a Svelte app, `VoiceRecorder` from `@origin-corps-team/transformers-voice/sve
   and a WAV clip with its peaks when it stops.
 - **Signal:** a `SpeechDetector` that tells speech from the room, the pause detector built on it, and a gain that
   raises quiet speech for transcription and says when it stays too quiet.
-- **Transcription:** transformers-server's realtime socket (`/v1/realtime`), with `/v1/audio/transcriptions` piece by piece
+- **Transcription:** glory-server's realtime socket (`/v1/realtime`), with `/v1/audio/transcriptions` piece by piece
   when the socket is not there, and `transcribeClip` for a finished recording.
 - **Dictation:** `createDictation` and the `DictationSpan` under it.
 - **Support:** whether the browser can record, and why not, in words for the user (`VOICE_MICROPHONE_MESSAGE`, in
@@ -54,7 +54,7 @@ In a Svelte app, `VoiceRecorder` from `@origin-corps-team/transformers-voice/sve
 
 ## What the app keeps
 
-Transformers UI (`ui/apps/chat`) is the first app on it. It keeps:
+Glory UI (`apps/chat-glory`) is the first app on it. It keeps:
 
 - **The server and settings:** `VoiceService` turns its Voice settings and active server into the session's options.
 - **Which model transcribes:** `resolveVoiceMode`, from the models the server has.
@@ -69,6 +69,6 @@ npm test          # unit tests
 npm run prepack   # build dist/ and lint the package
 ```
 
-Transformers UI does not need a build of this package: it compiles `src/` directly, through the `@origin-corps-team/transformers-voice`
+Glory UI does not need a build of this package: it compiles `src/` directly, through the `@origin-corps-team/glory-voice`
 aliases in its `vite.config.ts` and paths in its `tsconfig.json`. Its client tests cover what needs a browser
 (recording, the recorder in a component).

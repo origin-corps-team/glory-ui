@@ -37,7 +37,7 @@ interface RealtimeServerEvent {
 /**
  * URL of the realtime socket for a server: the same target as its HTTP routes, with
  * ws(s) for http(s), `intent=transcription`, and the model for a router.
- * No API key goes in it: transformers-server only reads the key from headers.
+ * No API key goes in it: glory-server only reads the key from headers.
  */
 export function realtimeUrl(
 	context: VoiceServerContext,
@@ -64,7 +64,7 @@ export function realtimeUrl(
 }
 
 /**
- * Live transcription over transformers-server's `/v1/realtime` socket. Audio given to
+ * Live transcription over glory-server's `/v1/realtime` socket. Audio given to
  * `append` before the session starts is queued and sent once it does.
  *
  * A model with no streaming audio encoder gets an `error` event and the socket

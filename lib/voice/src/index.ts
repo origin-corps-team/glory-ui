@@ -1,8 +1,8 @@
 /**
  * Transformers Voice: microphone capture with live levels and PCM streaming, clip peaks,
- * transcription over HTTP or transformers-server's realtime socket, and dictation into a text
+ * transcription over HTTP or glory-server's realtime socket, and dictation into a text
  * field. It knows no app: the app passes in how to reach a server (VoiceServerContext).
- * Plain TypeScript: the Svelte adapters (VoiceRecorder) are in @origin-corps-team/transformers-voice/svelte.
+ * Plain TypeScript: the Svelte adapters (VoiceRecorder) are in @origin-corps-team/glory-voice/svelte.
  */
 
 export { warmUpVoiceCapture } from './audio-context.js';

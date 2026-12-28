@@ -19,7 +19,7 @@ import { basename, resolve } from "node:path";
 const SETTLE_MS = 1500;
 
 export interface RecordingOptions {
-  /** The local brand folder (lib/ui src/lib): the render takes its CSS, fonts and lockup from there. */
+  /** The local brand folder (lib/glory-ui src/lib): the render takes its CSS, fonts and lockup from there. */
   brandDir: string;
   /** Whether the page is in its dark scheme, which gets the night sky. */
   dark: boolean;

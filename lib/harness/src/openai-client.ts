@@ -53,8 +53,8 @@ async function errorFromResponse(response: Response): Promise<Error> {
 }
 
 /**
- * An inference client for transformers-server's chat completions endpoint. It reads the `timings` and
- * `prompt_progress` fields transformers-server adds.
+ * An inference client for glory-server's chat completions endpoint. It reads the `timings` and
+ * `prompt_progress` fields glory-server adds.
  */
 export function createOpenAIClient(options: OpenAIClientOptions): InferenceClient {
   const { apiKey, baseUrl, headers, model, params } = options;

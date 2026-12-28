@@ -1,6 +1,6 @@
 /**
  * The Hugging Face account as Svelte state, and the components that show it. They build on
- * Transformers UI (@origin-corps-team/transformers-ui), so an app that uses them has it too.
+ * Glory UI (@origin-corps-team/glory-ui), so an app that uses them has it too.
  */
 
 export { HfAccount } from './account.svelte.js';

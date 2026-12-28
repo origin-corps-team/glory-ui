@@ -1,4 +1,4 @@
-# Instructions for ui/lib/voice
+# Instructions for lib/voice
 
 These add to the repository's [AGENTS.md](../../../AGENTS.md) for Transformers Voice: microphone capture, live levels, transcription and the recorder the chat's voice messages and dictation run on.
 

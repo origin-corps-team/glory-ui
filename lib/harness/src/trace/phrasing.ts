@@ -2,7 +2,7 @@
 // ("Read a file sheet_new.jpg"), what it is doing now ("Reading package.json")
 // and what a run of calls did ("Ran 3 commands, read 2 files"). A call that
 // has the argument the app picks (`description` by default) shows it as the
-// model wrote it. Otherwise the app's resolvers phrase it, then transformers-server's
+// model wrote it. Otherwise the app's resolvers phrase it, then glory-server's
 // built-in tools, then a phrasing table, and any other tool reads as
 // "Used <tool>" with its main argument.
 
@@ -67,8 +67,8 @@ export const TOOL_CALL_SUMMARY: Readonly<Record<ToolCallSummaryKind, (n: number)
   [ToolCallSummaryKind.WRITE]: (n) => `wrote ${counted(n, "file", "files")}`,
 };
 
-/** How transformers-server's built-in tools read (`--tools`). */
-export const TRANSFORMERS_SERVER_TOOL_PHRASING: Readonly<Record<string, ToolCallPhrasing>> = {
+/** How glory-server's built-in tools read (`--tools`). */
+export const GLORY_SERVER_TOOL_PHRASING: Readonly<Record<string, ToolCallPhrasing>> = {
   edit_file: { object: "a file", past: "Edited", present: "Editing", summary: ToolCallSummaryKind.EDIT },
   exec_shell_command: {
     object: "a command",
@@ -108,9 +108,9 @@ export function toolCallPath(call: ToolCallInput): string | undefined {
   return extractToolArgString(call.rawArgs, TOOL_ARG_PATH_KEYS) ?? stringArg(call.args(), "path");
 }
 
-/** Phrases transformers-server's built-in tools, with what each acted on. */
+/** Phrases glory-server's built-in tools, with what each acted on. */
 export const transformersServerToolResolver: ToolCallResolver = (call) => {
-  const phrasing = TRANSFORMERS_SERVER_TOOL_PHRASING[call.name];
+  const phrasing = GLORY_SERVER_TOOL_PHRASING[call.name];
 
   if (!phrasing) return undefined;
 
@@ -229,7 +229,7 @@ export function isToolCallRunning(step: TraceStep, isStreaming: boolean): boolea
 }
 
 export interface TracePhraserOptions {
-  /** The app's own tools, tried in order before transformers-server's built-in ones. */
+  /** The app's own tools, tried in order before glory-server's built-in ones. */
   resolvers?: readonly ToolCallResolver[];
   /** Phrasing for tools whose line names no target, by tool name. */
   phrasings?: Readonly<Record<string, ToolCallPhrasing>>;
@@ -261,7 +261,7 @@ export interface TracePhraser {
   ): string | null;
 }
 
-/** Phrasing for an app's traces: its own tools first, then transformers-server's, then any tool. */
+/** Phrasing for an app's traces: its own tools first, then glory-server's, then any tool. */
 export function createTracePhraser(options: TracePhraserOptions = {}): TracePhraser {
   const resolvers = [...(options.resolvers ?? []), transformersServerToolResolver];
   const phrasings = options.phrasings ?? {};

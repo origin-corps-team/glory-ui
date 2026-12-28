@@ -12,13 +12,13 @@
 	} from '../constants.js';
 	import type { HfShareScope, HfTraceFile, HfTracePreviewLine } from '../types.js';
 	import { errorMessage, splitRepoId } from '../util.js';
-	import * as AlertDialog from '@origin-corps-team/transformers-ui/ui/alert-dialog';
-	import { Button } from '@origin-corps-team/transformers-ui/ui/button';
-	import { Checkbox } from '@origin-corps-team/transformers-ui/ui/checkbox';
-	import { Input } from '@origin-corps-team/transformers-ui/ui/input';
-	import { Label } from '@origin-corps-team/transformers-ui/ui/label';
-	import * as RadioGroup from '@origin-corps-team/transformers-ui/ui/radio-group';
-	import { Skeleton } from '@origin-corps-team/transformers-ui/ui/skeleton';
+	import * as AlertDialog from '@origin-corps-team/glory-ui/ui/alert-dialog';
+	import { Button } from '@origin-corps-team/glory-ui/ui/button';
+	import { Checkbox } from '@origin-corps-team/glory-ui/ui/checkbox';
+	import { Input } from '@origin-corps-team/glory-ui/ui/input';
+	import { Label } from '@origin-corps-team/glory-ui/ui/label';
+	import * as RadioGroup from '@origin-corps-team/glory-ui/ui/radio-group';
+	import { Skeleton } from '@origin-corps-team/glory-ui/ui/skeleton';
 	import {
 		CircleCheck,
 		Copy,

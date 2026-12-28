@@ -1,4 +1,4 @@
-// Guards the realtime transcription client against transformers-server's /v1/realtime
+// Guards the realtime transcription client against glory-server's /v1/realtime
 // protocol (tools/server/README.md): the URL, the session flow, deltas and completed
 // events, the final commit, the "does not support" error, refused sockets and timeouts.
 

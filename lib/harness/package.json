@@ -1,12 +1,12 @@
 {
-	"name": "@origin-corps-team/transformers-harness",
+	"name": "@origin-corps-team/glory-harness",
 	"version": "0.1.0",
 	"description": "Headless agentic loop for transformers frontend apps.",
-	"homepage": "https://github.com/origin-corps-team/transformers-ui/tree/master/lib/harness",
+	"homepage": "https://github.com/origin-corps-team/glory-ui/tree/master/lib/harness",
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/origin-corps-team/transformers-ui.git",
+		"url": "git+https://github.com/origin-corps-team/glory-ui.git",
 		"directory": "lib/harness"
 	},
 	"files": [

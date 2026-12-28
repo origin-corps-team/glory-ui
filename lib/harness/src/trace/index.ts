@@ -7,7 +7,7 @@ export {
   isReasoningStep,
   isToolCallRunning,
   isToolCallStep,
-  TRANSFORMERS_SERVER_TOOL_PHRASING,
+  GLORY_SERVER_TOOL_PHRASING,
   transformersServerToolResolver,
   simpleToolArgFields,
   TOOL_ARG_PATH_KEYS,

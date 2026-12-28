@@ -8,10 +8,10 @@
 		HF_OAUTH_POPUP_NAME
 	} from '../constants.js';
 	import { errorMessage } from '../util.js';
-	import { ModelOrgAvatar } from '@origin-corps-team/transformers-ui/models';
-	import { Button } from '@origin-corps-team/transformers-ui/ui/button';
-	import { Input } from '@origin-corps-team/transformers-ui/ui/input';
-	import { Label } from '@origin-corps-team/transformers-ui/ui/label';
+	import { ModelOrgAvatar } from '@origin-corps-team/glory-ui/models';
+	import { Button } from '@origin-corps-team/glory-ui/ui/button';
+	import { Input } from '@origin-corps-team/glory-ui/ui/input';
+	import { Label } from '@origin-corps-team/glory-ui/ui/label';
 	import { Loader2 } from '@lucide/svelte';
 
 	interface Props {

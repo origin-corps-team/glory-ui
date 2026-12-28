@@ -70,7 +70,7 @@ export const VOICE_RETRANSCRIBE_MAX_MS = 120_000;
 export const VOICE_FIRST_AUDIO_TIMEOUT_MS = 1500;
 
 /** Name of the PCM tap worklet processor. */
-export const VOICE_WORKLET_PROCESSOR = 'transformers-voice-pcm-tap';
+export const VOICE_WORKLET_PROCESSOR = 'glory-voice-pcm-tap';
 
 /** Frames the worklet gathers before it posts them, about 43 ms at 48 kHz. */
 export const VOICE_WORKLET_BATCH_FRAMES = 2048;

@@ -73,7 +73,7 @@ export interface Tool {
   execute(call: ToolCall, context: ToolContext): Promise<ToolResult>;
 }
 
-/** Token counts and times of one request, as transformers-server reports them. */
+/** Token counts and times of one request, as glory-server reports them. */
 export interface LlmTimings {
   cache_n?: number;
   predicted_ms?: number;
@@ -145,7 +145,7 @@ export type InferenceEvent =
   | { type: "completion_id"; id: string };
 
 /**
- * One streamed chat completion. The loop needs nothing else from transformers-server.
+ * One streamed chat completion. The loop needs nothing else from glory-server.
  * Timings, model and completion id are optional extras.
  */
 export interface InferenceClient {

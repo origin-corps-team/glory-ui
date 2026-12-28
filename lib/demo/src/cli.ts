@@ -319,7 +319,7 @@ async function recordPr(number: string, trustedSha?: string): Promise<void> {
     }
   }
 
-  const worktree = join(tmpdir(), `transformers-ui-demo-pr-${number}`);
+  const worktree = join(tmpdir(), `chat-glory-demo-pr-${number}`);
 
   run("git", [
     "fetch",
@@ -467,7 +467,7 @@ export async function runDemoCli(demoApp: DemoApp): Promise<void> {
 
   if (existsSync(envFile)) process.loadEnvFile(envFile);
 
-  REPO = process.env.DEMO_GITHUB_REPO ?? "origin-corps-team/transformers-ui";
+  REPO = process.env.DEMO_GITHUB_REPO ?? "origin-corps-team/glory-ui";
 
   const [command, ...args] = process.argv.slice(2);
   const trustIndex = args.indexOf("--trust");

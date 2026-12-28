@@ -35,7 +35,7 @@ describe("parsePartialJsonArgs", () => {
   });
 });
 
-describe("transformers-server tools", () => {
+describe("glory-server tools", () => {
   it("say what each call acted on, in the past or present tense", () => {
     expect(line("read_file", { path: "/repo/src/app.ts" })).toBe("Read app.ts");
     expect(line("read_file", { path: "/repo/src/app.ts" }, true)).toBe("Reading app.ts");

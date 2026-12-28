@@ -1,13 +1,13 @@
-# @origin-corps-team/transformers-harness
+# @origin-corps-team/glory-harness
 
-Transformers Harness, the agentic loop of Transformers UI, as a package: it streams a turn, runs the tools the model called, gives it the results, and repeats until the model answers without a tool call. It is headless TypeScript with no UI, no DOM and no dependencies, so the same loop runs in a browser, in Node and in a worker. It lives in transformers at `ui/lib/harness`.
+Transformers Harness, the agentic loop of Glory UI, as a package: it streams a turn, runs the tools the model called, gives it the results, and repeats until the model answers without a tool call. It is headless TypeScript with no UI, no DOM and no dependencies, so the same loop runs in a browser, in Node and in a worker. It lives in this repository at `lib/harness`.
 
-It talks to transformers-server's chat completions endpoint (`/v1/chat/completions`) and reads the timings and prompt progress transformers-server adds.
+It talks to glory-server's chat completions endpoint (`/v1/chat/completions`) and reads the timings and prompt progress glory-server adds.
 
 ## Use
 
 ```ts
-import { createHarness, createOpenAIClient, type Tool } from "@origin-corps-team/transformers-harness";
+import { createHarness, createOpenAIClient, type Tool } from "@origin-corps-team/glory-harness";
 
 const harness = createHarness(createOpenAIClient({ baseUrl: "http://localhost:8080" }));
 
@@ -49,7 +49,7 @@ An app can put another loop behind the same `Harness` interface. What sits above
 A run's steps also read as an agent trace: what each tool call did, in plain words. That part is headless too, so any app on the harness can show the same lines.
 
 ```ts
-import { createTracePhraser, formatToolCallLine, groupToolCallRuns } from "@origin-corps-team/transformers-harness";
+import { createTracePhraser, formatToolCallLine, groupToolCallRuns } from "@origin-corps-team/glory-harness";
 
 const { describeToolCall, summarizeToolCalls, describeToolActivity } = createTracePhraser();
 
@@ -59,16 +59,16 @@ describeToolActivity(steps, true);                                            //
 ```
 
 - **Steps** are anything with a `type` from `TraceStepType` (text, reasoning, or a tool call that is done, pending or still streaming) plus the call's name and arguments.
-- **Phrasing** knows transformers-server's built-in tools. An app adds its own tools with `resolvers` (a function per tool or family of tools) and `phrasings` (a table by name); any other tool reads as "Used <tool>" with its main argument. A call whose arguments carry `description` shows the model's own words instead.
+- **Phrasing** knows glory-server's built-in tools. An app adds its own tools with `resolvers` (a function per tool or family of tools) and `phrasings` (a table by name); any other tool reads as "Used <tool>" with its main argument. A call whose arguments carry `description` shows the model's own words instead.
 - **Streaming:** arguments are read while they stream (`parsePartialJsonArgs`), and arguments that hold whole files are read for their path only (`extractToolArgString`).
 - **Grouping:** `groupToolCallRuns` folds the calls and the reasoning around them into one row, up to the next text.
 
 ## What the app keeps
 
-Transformers UI (`ui/apps/chat`) is the first app on it. Its agentic store gives the harness:
+Glory UI (`apps/chat-glory`) is the first app on it. Its agentic store gives the harness:
 
 - **An inference client:** its own chat service, which knows the servers, the settings and how to resume a stream.
-- **The tools:** built-in tools, transformers-server tools and MCP tools, each behind the permission gate.
+- **The tools:** built-in tools, glory-server tools and MCP tools, each behind the permission gate.
 - **Storage:** it turns the events into messages in its database.
 
 ## Develop
@@ -80,4 +80,4 @@ npm test          # unit tests
 npm run prepack   # build dist/ and lint the package
 ```
 
-Transformers UI does not need a build of this package: it compiles `src/` directly, through the `@origin-corps-team/transformers-harness` alias in its `vite.config.ts`.
+Glory UI does not need a build of this package: it compiles `src/` directly, through the `@origin-corps-team/glory-harness` alias in its `vite.config.ts`.
