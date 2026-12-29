@@ -11,8 +11,8 @@ The UI of Transformers-Fusion: the packages in `lib` and the apps built on them.
 │   └── huggingface/  @origin-corps/glory-huggingface: a Hugging Face account, and sharing to it
 └── apps/
     ├── chat/         the chat app that glory-server serves
-    └── code/         the code workspace: chat plus right-side tabs (changes,
-                      files, terminal, side chat, background tasks, browser)
+    └── code/         the code workspace: chat plus the resizable right-side
+                      panel (changes, files, background tasks)
 ```
 
 - [`lib/ui`](lib/ui/README.md) draws the parts and handles interaction, with no business logic. It is built with

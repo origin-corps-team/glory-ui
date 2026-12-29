@@ -2,18 +2,15 @@
 
 Code is the code workspace of [Glory UI](../../README.md), built beside the chat app on the
 same `lib/ui` design system. It is the chat app plus the panel Claude Code puts on the right:
-**Changes, Files, Terminal, Side chat, Background tasks and Browser**, and the full tool family
-so a model can read, edit, run and preview inside the conversation.
+**Changes, Files and Background tasks**, resizable from its left edge (half the screen by
+default), and the full tool family so a model can read, edit and run inside the conversation.
 
 ## What it adds over the chat app
 
 - **Right-side workspace panel** (`src/lib/components/app/workspace/WorkspaceTabs.svelte`):
   - *Files* lists the conversation's working directory through the engine's `file_glob_search`.
   - *Changes* lists the same files for review beside the reply.
-  - *Terminal* runs `exec_shell_command` in the working directory and shows live output.
-  - *Side chat* opens a fresh conversation in a new tab beside the current one.
   - *Background tasks* shows the conversation's running tasks (the `background_task` tool).
-  - *Browser* previews a URL in place.
 - **The full tool family**: read/write/edit, glob/grep, shell, background tasks, get_info (from
   glory-server) plus `web_fetch`, `web_search`, `spawn_subagent`, `todo_write` and
   `notebook_edit` on the app side.
