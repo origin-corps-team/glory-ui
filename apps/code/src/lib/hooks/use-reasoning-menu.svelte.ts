@@ -105,16 +105,9 @@ export function useReasoningMenu(): UseReasoningMenuReturn {
 		get thinkingEnabled() {
 			return thinkingEnabled;
 		},
-		tokenLabel(level: ReasoningEffortLevel): string | null {
-			if (hasTemplateLevels) return null;
-
-			const tokens = REASONING_EFFORT_TOKENS[level.value];
-
-			// an unlimited budget (Max, Ultra) says nothing: a label there only
-			// repeats the level's name
-			if (tokens === undefined || tokens === -1) return null;
-
-			return `Max ${tokens.toLocaleString()} tokens`;
+		/** No menu shows a token budget: the level's name says all there is to say. */
+		tokenLabel(_level: ReasoningEffortLevel): string | null {
+			return null;
 		}
 	};
 }

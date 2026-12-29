@@ -7,7 +7,7 @@
 	import { TruncatedText } from '#lib/components/app/index.ts';
 	import type { ModelDraftSidecar } from '#lib/enums/index.ts';
 	import { ModelsService } from '#lib/services/models.service.ts';
-	import { settingsStore } from '#lib/stores/index.ts';
+	import { modelsStore, settingsStore } from '#lib/stores/index.ts';
 	import type { ModelModalities, ModelSidecarBadge } from '#lib/types/models.js';
 	import { isAuxSidecar } from '#lib/utils/index.ts';
 
@@ -80,7 +80,7 @@
 		activatedParams={parsed.activatedParams ?? undefined}
 		class={className}
 		draftSidecars={draftSidecars.filter((badge) => !isAuxSidecar(badge.kind))}
-		name={parsed.modelName ?? modelId}
+		name={modelsStore.toDisplayName(modelId)}
 		{nameClass}
 		org={parsed.orgName ?? undefined}
 		params={hideParameters ? undefined : (parsed.params ?? undefined)}
