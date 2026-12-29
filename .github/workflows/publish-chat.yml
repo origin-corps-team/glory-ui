@@ -34,7 +34,20 @@ jobs:
       run:
         working-directory: apps/chat
     steps:
-      - uses: actions/checkout@v5
+      - name: Clone the repository
+        working-directory: ${{ github.workspace }}
+        # This repository uses SHA-256 objects and actions/checkout cannot
+        # fetch them, so the clone is plain git in a SHA-256 repository.
+        run: |
+          git init -q --object-format=sha256 "$GITHUB_WORKSPACE"
+          cd "$GITHUB_WORKSPACE"
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch -q --depth 1 origin "+refs/pull/${{ github.event.pull_request.number }}/merge:refs/ci/pr"
+          else
+            git fetch -q --depth 1 origin "+refs/heads/${{ github.ref_name }}:refs/ci/branch"
+          fi
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -105,7 +118,20 @@ jobs:
       run:
         working-directory: apps/chat/alias
     steps:
-      - uses: actions/checkout@v5
+      - name: Clone the repository
+        working-directory: ${{ github.workspace }}
+        # This repository uses SHA-256 objects and actions/checkout cannot
+        # fetch them, so the clone is plain git in a SHA-256 repository.
+        run: |
+          git init -q --object-format=sha256 "$GITHUB_WORKSPACE"
+          cd "$GITHUB_WORKSPACE"
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch -q --depth 1 origin "+refs/pull/${{ github.event.pull_request.number }}/merge:refs/ci/pr"
+          else
+            git fetch -q --depth 1 origin "+refs/heads/${{ github.ref_name }}:refs/ci/branch"
+          fi
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v5
         with:
           node-version: 22

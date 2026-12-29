@@ -11,6 +11,12 @@ on:
   pull_request:
     branches: [main, master]
 
+# This repository uses the SHA-256 object format, and actions/checkout starts
+# a SHA-1 repository and then gives up on the server's answer ("couldn't find
+# remote ref" for any commit). Each job builds its own SHA-256 repository and
+# fetches one ref with plain git: the pull request's merge ref, or the pushed
+# branch.
+
 permissions:
   contents: read
 
@@ -27,7 +33,21 @@ jobs:
       run:
         working-directory: lib/ui
     steps:
-      - uses: actions/checkout@v5
+      - name: Clone the repository
+        working-directory: ${{ github.workspace }}
+        # git 2.29+ hashes SHA-256; ubuntu-latest ships far newer. Fail early
+        # with a readable reason if a future image regresses.
+        run: |
+          git --version | awk '{ if ($3 < "2.29") { print "git " $3 " cannot create a SHA-256 repository"; exit 1 } }'
+          git init -q --object-format=sha256 "$GITHUB_WORKSPACE"
+          cd "$GITHUB_WORKSPACE"
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch -q --depth 1 origin "+refs/pull/${{ github.event.pull_request.number }}/merge:refs/ci/pr"
+          else
+            git fetch -q --depth 1 origin "+refs/heads/${{ github.ref_name }}:refs/ci/branch"
+          fi
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -53,7 +73,21 @@ jobs:
       run:
         working-directory: ${{ matrix.app }}
     steps:
-      - uses: actions/checkout@v5
+      - name: Clone the repository
+        working-directory: ${{ github.workspace }}
+        # git 2.29+ hashes SHA-256; ubuntu-latest ships far newer. Fail early
+        # with a readable reason if a future image regresses.
+        run: |
+          git --version | awk '{ if ($3 < "2.29") { print "git " $3 " cannot create a SHA-256 repository"; exit 1 } }'
+          git init -q --object-format=sha256 "$GITHUB_WORKSPACE"
+          cd "$GITHUB_WORKSPACE"
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch -q --depth 1 origin "+refs/pull/${{ github.event.pull_request.number }}/merge:refs/ci/pr"
+          else
+            git fetch -q --depth 1 origin "+refs/heads/${{ github.ref_name }}:refs/ci/branch"
+          fi
+          git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v5
         with:
           node-version: 22
