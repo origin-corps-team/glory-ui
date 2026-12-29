@@ -187,7 +187,7 @@
 			>
 				<Code class={ICON_CLASS_DEFAULT} />
 
-				<span>Open Code Glory</span>
+				<span>Code</span>
 			</DropdownMenu.Item>
 
 			<!-- the MCP servers while Enable MCP is on, with or without glory-server's agentic features -->

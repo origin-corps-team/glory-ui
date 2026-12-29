@@ -78,17 +78,29 @@
 			if (!pick) return;
 
 			const handle = await pick.call(window);
+			// The browser only gives the leaf name; ask the server where that folder
+			// lives, searching from its home. When the server's file tools are off
+			// (no --tools on glory-server) the lookup fails, so the typed path stays
+			// the fallback and says why.
 			const home = (await toolsStore.resolveServerHome()) ?? null;
-			const path = await ToolsService.resolveDirectoryPath(handle.name, home);
+			const base = home ?? 'C:/Users/thaku';
+			const path = await ToolsService.resolveDirectoryPath(handle.name, base);
 
 			if (path) {
 				rememberProject(path);
+				typingPath = false;
+				addError = '';
 			} else {
-				addError = `Could not resolve "${handle.name}" to a server path — type the path instead.`;
+				addError = `Could not find "${handle.name}" on the server — type the full path above.`;
 				typingPath = true;
 			}
-		} catch {
-			// the user dismissed the dialog: nothing to add
+		} catch (cause) {
+			// AbortError: the user dismissed the dialog, nothing to add. Anything else
+			// (no server tools, a blocked API) explains itself.
+			if (cause instanceof DOMException && cause.name === 'AbortError') return;
+
+			addError = `The folder dialog failed (${cause instanceof Error ? cause.message : String(cause)}); type the path above.`;
+			typingPath = true;
 		}
 	}
 
