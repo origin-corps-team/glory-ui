@@ -14,7 +14,8 @@
 	const directory = $derived(
 		conversationsStore.activeConversation?.cwd ?? conversationsStore.preferences.pendingCwd
 	);
-	const showWorkingDirectory = $derived(conversationsStore.preferences.hasEnabledCwdTools());
+	// folder controls are the Code app's job; the chat app never shows one
+	const showWorkingDirectory = $derived(false);
 	// the folder's own name: the full path does not fit between the corner keys
 	const directoryLabel = $derived(
 		!directory

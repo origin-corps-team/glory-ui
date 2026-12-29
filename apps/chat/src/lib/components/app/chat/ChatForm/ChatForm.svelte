@@ -256,7 +256,10 @@
 
 	// a system message is the same whichever model answers: its editor offers no selector
 	let isModelSelectorShown = $derived(showModelSelector && !systemMode);
-	let showWorkingDirectory = $derived(conversationsStore.preferences.hasEnabledCwdTools());
+	// The chat app has no folder controls: picking the folder a model works in is
+	// the Code app's job (its Projects section). glory-server's file tools being on
+	// does not turn them on here, so the + menu, the chip and /cwd stay away.
+	let showWorkingDirectory = $derived(false);
 	// On a desktop the folder shows under the form while its tools are on, set or not, and the
 	// + menu repeats it. A phone has no chip: a chat shows the folder in its header (see
 	// ChatScreenMobileHeader), and a new chat, which has no header yet, in the + menu
@@ -278,7 +281,7 @@
 		getServerHome: () => toolsStore.serverHome ?? null,
 		getShowModelSelector: () => isModelSelectorShown,
 		getValue: () => value,
-		hasCwdTools: () => conversationsStore.preferences.hasEnabledCwdTools(),
+		hasCwdTools: () => false,
 		// policy-aware, same rule as the agentic flow: MCP category on and at
 		// least one globally-enabled server whose group key is not disabled
 		hasPrompts: () => {

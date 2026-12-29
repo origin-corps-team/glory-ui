@@ -16,9 +16,12 @@
 	import SidebarNavigationSectionHeading from './SidebarNavigationSectionHeading.svelte';
 	import * as Collapsible from '@origin-corps/glory-ui/ui/collapsible';
 	import { Folder, FolderPlus } from '@lucide/svelte';
-	import { SIDEBAR_SECTION_IDS } from '#lib/constants/index.ts';
+	import { SEARCH, SIDEBAR_SECTION_IDS } from '#lib/constants/index.ts';
 	import { ToolsService } from '#lib/services/tools.service.ts';
+	import { BuiltInTool, GlobSearchType } from '#lib/enums/index.ts';
 	import { conversationsStore, toolsStore, uiStore } from '#lib/stores/index.ts';
+	import type { GlobEntry } from '#lib/types/index.ts';
+	import { buildCaseInsensitiveGlob, joinPath, lastPathSegment } from '#lib/utils/index.ts';
 	import { SvelteSet } from 'svelte/reactivity';
 
 	const PROJECTS_STORAGE_KEY = 'glory-ui.code.projects';
@@ -78,13 +81,13 @@
 			if (!pick) return;
 
 			const handle = await pick.call(window);
-			// The browser only gives the leaf name; ask the server where that folder
-			// lives, searching from its home. When the server's file tools are off
-			// (no --tools on glory-server) the lookup fails, so the typed path stays
-			// the fallback and says why.
-			const home = (await toolsStore.resolveServerHome()) ?? null;
-			const base = home ?? 'C:/Users/thaku';
-			const path = await ToolsService.resolveDirectoryPath(handle.name, base);
+			// The browser only gives the leaf name; the server has to say where the
+			// folder lives. Look for it at the shallowest depth first: one level below
+			// each folder the app already knows (the conversation's cwd, every project
+			// and its parent), then under home one level. A deep home scan is the last
+			// resort and only matches the name, because a big walk of the home tree
+			// trips over non-UTF-8 file names on Windows.
+			const path = await findFolderOnServer(handle.name);
 
 			if (path) {
 				rememberProject(path);
@@ -102,6 +105,55 @@
 			addError = `The folder dialog failed (${cause instanceof Error ? cause.message : String(cause)}); type the path above.`;
 			typingPath = true;
 		}
+	}
+
+	/** Parents of a server path, deepest first: `a/b/c` -> `a/b`, `a`. */
+	function parentsOf(path: string): string[] {
+		const normalized = path.replace(/\\/g, '/').replace(/\/+$/, '');
+		const out: string[] = [];
+		let at = normalized.lastIndexOf('/');
+
+		while (at > 0) {
+			out.push(normalized.slice(0, at));
+			at = normalized.lastIndexOf('/', at - 1);
+		}
+
+		return out;
+	}
+
+	/** Look for `name` at depth 1 below each known parent, then under home. The
+	 *  first hit wins; null when every probe fails or finds nothing. */
+	async function findFolderOnServer(name: string): Promise<string | null> {
+		const home = (await toolsStore.resolveServerHome()) ?? null;
+		const seeds = new SvelteSet<string>();
+
+		if (conversationsStore.activeConversation?.cwd) seeds.add(conversationsStore.activeConversation.cwd);
+
+		for (const project of projects) for (const parent of parentsOf(project)) seeds.add(parent);
+
+		if (home) seeds.add(home);
+
+		for (const base of seeds) {
+			try {
+				const res = await ToolsService.executeToolRaw(BuiltInTool.SERVER_FILE_GLOB_SEARCH, {
+					include: buildCaseInsensitiveGlob(name),
+					limit: SEARCH.NATIVE_LIMIT,
+					max_depth: 1,
+					path: base,
+					type: GlobSearchType.DIR
+				});
+				const entries = Array.isArray(res.entries) ? (res.entries as GlobEntry[]) : [];
+				const hit = entries.find(
+					(entry) => lastPathSegment(entry.path).toLowerCase() === name.toLowerCase()
+				);
+
+				if (hit) return joinPath(typeof res.base === 'string' ? res.base : base, hit.path);
+			} catch {
+				// this seed failed (missing folder, a server without tools): try the next
+			}
+		}
+
+		return null;
 	}
 
 	function addTypedProject() {
