@@ -10,18 +10,10 @@ name: Publish @origin-corps/code
 # NPM_TOKEN secret is needed.
 
 on:
+  # A release is manual on purpose: nothing publishes until someone runs
+  # this workflow (or the push trigger is enabled after trusted publishing
+  # is configured on npmjs.com for the packages).
   workflow_dispatch:
-  push:
-    branches: [main, master]
-    paths:
-      - 'apps/code/**'
-      - '.github/workflows/publish-code.yml'
-  pull_request:
-    branches: [main, master]
-    paths:
-      - 'apps/code/package.json'
-      - 'apps/code/alias/package.json'
-      - '.github/workflows/publish-code.yml'
 
 permissions:
   contents: read
@@ -42,8 +34,8 @@ jobs:
       run:
         working-directory: apps/code
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           registry-url: 'https://registry.npmjs.org'
@@ -113,8 +105,8 @@ jobs:
       run:
         working-directory: apps/code/alias
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           registry-url: 'https://registry.npmjs.org'
