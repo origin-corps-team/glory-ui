@@ -194,7 +194,7 @@ npm version <version> --no-git-tag-version
 # then set the same version, and the same @origin-corps/chat-glory dependency, in alias/package.json
 ```
 
-Once that reaches `master`, [`ui-chat-publish.yml`](../../../.github/workflows/ui-chat-publish.yml) builds `dist`, checks that the package holds `dist/index.html` and no source maps, and publishes both packages with npm trusted publishing. A version npm already has publishes nothing, and a PR that changes the packages gets a dry run.
+Once that reaches `master`, [`publish-chat.yml`](../../.github/workflows/publish-chat.yml) builds `dist`, checks that the package holds `dist/index.html` and no source maps, and publishes both packages with npm trusted publishing. A version npm already has publishes nothing, and a PR that changes the packages gets a dry run.
 
 To try a package before it is published:
 

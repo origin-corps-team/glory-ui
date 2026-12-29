@@ -84,7 +84,12 @@ describe('PWA Build Output', () => {
 			const immutableDir = resolve(DIST_DIR, '_app', 'immutable');
 			const files = readdirSync(immutableDir, { recursive: true, withFileTypes: true })
 				.filter((entry) => entry.isFile())
-				.map((entry) => resolve(entry.parentPath, entry.name).slice(resolve(DIST_DIR).length + 1));
+				// the service worker lists web paths with forward slashes on every platform
+				.map((entry) =>
+					resolve(entry.parentPath, entry.name)
+						.slice(resolve(DIST_DIR).length + 1)
+						.replaceAll('\\', '/')
+				);
 
 			expect(files.length).toBeGreaterThan(0);
 

@@ -1,7 +1,7 @@
 {
 	"name": "@origin-corps/code-cli",
 	"version": "0.0.1",
-	"description": "npx @origin-corps/code-cli: runs Glory UI, the chat app for transformers. Same as npx @origin-corps/code.",
+	"description": "npx @origin-corps/code-cli: runs Code Glory, the code app of Transformers-Fusion. Same as npx @origin-corps/code.",
 	"keywords": [
 		"transformers",
 		"glory-server",
@@ -13,9 +13,9 @@
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/origin-corps/glory-ui.git",
-		"directory": "apps/chat/alias"
+		"directory": "apps/code/alias"
 	},
-	"homepage": "https://github.com/origin-corps/glory-ui/tree/master/apps/chat#readme",
+	"homepage": "https://github.com/origin-corps/glory-ui/tree/master/apps/code#readme",
 	"bugs": "https://github.com/origin-corps/glory-ui/issues",
 	"type": "module",
 	"bin": {
@@ -28,6 +28,6 @@
 		"node": ">=20"
 	},
 	"dependencies": {
-		"@origin-corps/code": "0.4.0"
+		"@origin-corps/code": "0.0.1"
 	}
 }

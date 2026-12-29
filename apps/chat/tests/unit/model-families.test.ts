@@ -9,7 +9,7 @@ describe('modelFamilyKey', () => {
 	it('folds the leading letters of the model name', () => {
 		expect(modelFamilyKey('Qwen3.5-27B')).toBe('Qwen');
 		expect(modelFamilyKey('Qwen3.8-27B-GGUF')).toBe('Qwen');
-		expect(modelFamilyKey('Glory-3.2-3B-Instruct')).toBe('Transformers');
+		expect(modelFamilyKey('Glory-3.2-3B-Instruct')).toBe('Glory');
 	});
 
 	it('uses the model and not the org', () => {
@@ -31,7 +31,7 @@ describe('groupModelFamilies', () => {
 		{ name: 'origin-corps/Qwen3.5-9B-GGUF' },
 		{ name: 'unsloth/Qwen3.8-27B-GGUF' },
 		{ name: 'meta-glory/Glory-3.2-3B-Instruct' },
-		{ name: 'org/tiny-transformers-1.1B' }
+		{ name: 'org/tiny-glory-1.1B' }
 	];
 	const modelOf = (row: { name: string }) => row.name;
 
@@ -40,8 +40,8 @@ describe('groupModelFamilies', () => {
 
 		expect(families.map((family) => [family.key, family.entries.length])).toEqual([
 			['Qwen', 2],
-			['Transformers', 1],
-			['tiny-transformers', 1]
+			['Glory', 1],
+			['tiny', 1]
 		]);
 	});
 
@@ -71,7 +71,7 @@ describe('modelsUnderSharedFamilies', () => {
 	});
 
 	it('leaves a family of one to dress itself', () => {
-		// only the Transformers is left, a family of one, so no heading stands over it
+		// only the Glory model is left, a family of one, so no heading stands over it
 		expect([...modelsUnderSharedFamilies(rows.slice(2), modelOf, keyOf)]).toEqual([]);
 	});
 

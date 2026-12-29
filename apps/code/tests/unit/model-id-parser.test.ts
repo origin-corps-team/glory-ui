@@ -166,8 +166,8 @@ describe('parseModelId', () => {
 	it('handles real-world examples correctly', () => {
 		expect(parseModelId('meta-glory/Glory-3.1-8B')).toStrictEqual({
 			activatedParams: null,
-			modelName: 'Transformers-3.1',
-			orgName: 'meta-transformers',
+			modelName: 'Glory-3.1',
+			orgName: 'meta-glory',
 			params: '8B',
 			quantization: null,
 			raw: 'meta-glory/Glory-3.1-8B',
@@ -210,13 +210,13 @@ describe('parseModelId', () => {
 	});
 
 	it('handles real-world examples with quantization in segments', () => {
-		expect(parseModelId('meta-glory/Transformers-4-Scout-17B-16E-Instruct-Q4_K_M')).toStrictEqual({
+		expect(parseModelId('meta-glory/Glory-4-Scout-17B-16E-Instruct-Q4_K_M')).toStrictEqual({
 			activatedParams: null,
-			modelName: 'Transformers-4-Scout',
-			orgName: 'meta-transformers',
+			modelName: 'Glory-4-Scout',
+			orgName: 'meta-glory',
 			params: '17B',
 			quantization: 'Q4_K_M',
-			raw: 'meta-glory/Transformers-4-Scout-17B-16E-Instruct-Q4_K_M',
+			raw: 'meta-glory/Glory-4-Scout-17B-16E-Instruct-Q4_K_M',
 			sidecar: null,
 			tags: ['16E', 'Instruct']
 		});

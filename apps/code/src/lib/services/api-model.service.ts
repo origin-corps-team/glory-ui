@@ -21,6 +21,8 @@ export interface ApiModelConfig {
 export interface ApiModelProbeResult {
 	ok: boolean;
 	message: string;
+	/** Round-trip time of the probe, in milliseconds. */
+	ms: number;
 }
 
 /** The user's external model, when all four settings are filled. */
@@ -49,8 +51,10 @@ export function completionsUrl(base: string): string {
  * fix the field it names.
  */
 export async function probeApiModel(config: ApiModelConfig, signal?: AbortSignal): Promise<ApiModelProbeResult> {
+	const startedAt = performance.now();
+
 	if (!/^https?:\/\//i.test(config.url)) {
-		return { message: 'The gateway URL must start with http:// or https://', ok: false };
+		return { message: 'The gateway URL must start with http:// or https://', ok: false, ms: 0 };
 	}
 
 	try {
@@ -71,10 +75,13 @@ export async function probeApiModel(config: ApiModelConfig, signal?: AbortSignal
 
 		const text = await response.text();
 
+		const ms = Math.round(performance.now() - startedAt);
+
 		if (!response.ok) {
 			return {
 				message: `The gateway answered ${response.status}: ${text.slice(0, 300)}`,
-				ok: false
+				ok: false,
+				ms
 			};
 		}
 
@@ -82,15 +89,15 @@ export async function probeApiModel(config: ApiModelConfig, signal?: AbortSignal
 			const json = JSON.parse(text) as { choices?: unknown[] };
 
 			return Array.isArray(json.choices) && json.choices.length > 0
-				? { message: `The model answered (${config.id} at ${config.url}).`, ok: true }
-				: { message: `The gateway answered, but not with a completion: ${text.slice(0, 300)}`, ok: false };
+				? { message: `The model answered (${config.id} at ${config.url}).`, ok: true, ms }
+				: { message: `The gateway answered, but not with a completion: ${text.slice(0, 300)}`, ok: false, ms };
 		} catch {
-			return { message: `The gateway answered with something that is not JSON: ${text.slice(0, 300)}`, ok: false };
+			return { message: `The gateway answered with something that is not JSON: ${text.slice(0, 300)}`, ok: false, ms };
 		}
 	} catch (cause) {
 		const message = cause instanceof Error ? cause.message : String(cause);
 
-		return { message: `Could not reach the gateway: ${message}`, ok: false };
+		return { message: `Could not reach the gateway: ${message}`, ok: false, ms: Math.round(performance.now() - startedAt) };
 	}
 }
 

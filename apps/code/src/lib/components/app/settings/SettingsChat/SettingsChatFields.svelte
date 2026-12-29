@@ -33,21 +33,34 @@
 
 	let { fields, localConfig, onConfigChange, onThemeChange }: Props = $props();
 
-	// API model check: probe the gateway with the four fields as they are now
+	// API model health: probe the gateway with the four fields as they are now.
+	// A probe runs when the settings open (once the model is configured), again
+	// when the URL, key or ID changes, and on the Check button.
+	type ApiModelHealth = { message: string; ok: boolean; ms: number };
 	let apiModelProbing = $state(false);
-	let apiModelResult: { message: string; ok: boolean } | null = $state(null);
+	let apiModelResult = $state<ApiModelHealth | null>(null);
+	let probedFingerprint = '';
+
+	function apiModelFingerprint(): string {
+		return [
+			String(localConfig[SETTINGS_KEYS.API_MODEL_ID] ?? ''),
+			String(localConfig[SETTINGS_KEYS.API_MODEL_URL] ?? ''),
+			String(localConfig[SETTINGS_KEYS.API_MODEL_KEY] ?? '')
+		].join('\u0000');
+	}
 
 	async function checkApiModel() {
 		const config = readApiModelConfig((k) => localConfig[k as never]);
 
 		if (!config) {
-			apiModelResult = { message: 'Fill the model ID and the gateway URL first.', ok: false };
+			apiModelResult = { message: 'Fill the model ID and the gateway URL first.', ok: false, ms: 0 };
 
 			return;
 		}
 
 		apiModelProbing = true;
 		apiModelResult = null;
+		probedFingerprint = apiModelFingerprint();
 
 		try {
 			apiModelResult = await probeApiModel(config);
@@ -55,6 +68,17 @@
 			apiModelProbing = false;
 		}
 	}
+
+	// the auto-probe: skips while the fields are incomplete, reruns when the
+	// fields that decide the answer change
+	$effect(() => {
+		const fp = apiModelFingerprint();
+
+		if (!readApiModelConfig((k) => localConfig[k as never])) return;
+		if (fp === probedFingerprint) return;
+
+		void checkApiModel();
+	});
 
 
 	const fieldDefaults = useSettingsFieldDefaults(() => localConfig);
@@ -140,13 +164,31 @@
 							{apiModelProbing ? 'Checking…' : 'Check this model'}
 						</Button>
 
+						<!-- health dot: green answered, red refused, hollow while unknown -->
+						<span
+							aria-hidden="true"
+							class={[
+								'size-2 shrink-0 rounded-full',
+								apiModelProbing
+									? 'animate-pulse bg-amber-500'
+									: apiModelResult
+										? apiModelResult.ok
+											? 'bg-emerald-500'
+											: 'bg-destructive'
+										: 'border border-muted-foreground/50'
+							]}
+							title={apiModelResult?.message ?? 'Not checked yet'}
+						></span>
+
 						{#if apiModelResult}
 							<p
 								class={apiModelResult.ok
-									? 'text-caption text-green-600'
+									? 'text-caption text-emerald-600 dark:text-emerald-400'
 									: 'text-caption text-destructive'}
 							>
-								{apiModelResult.message}
+								{apiModelResult.ok
+									? `Healthy · answered in ${apiModelResult.ms} ms`
+									: apiModelResult.message}
 							</p>
 						{/if}
 					</div>

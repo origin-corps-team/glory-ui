@@ -36,7 +36,7 @@ describe('runFolderSearch', () => {
 	it('finds a plain name below home, nearest folders first', async () => {
 		const home = '/Users/deep';
 
-		serve(home, '[lL][lL][aA][mM][aA]', {
+		serve(home, '[tT][rR][aA][nN][sS][fF][oO][rR][mM][eE][rR][sS]', {
 			[SEARCH.MAX_DEPTH]: ['git/transformers', 'git/work/tools/transformers-bench'],
 			[SEARCH.SHALLOW_DEPTH]: ['git/transformers']
 		});
@@ -44,6 +44,7 @@ describe('runFolderSearch', () => {
 		const partial = vi.fn();
 		const res = await runFolderSearch('transformers', home, signal(), partial);
 
+		// the shallow walk sets the near list before the deep walk answers
 		expect(partial.mock.calls[0][0].entries.map((e: { path: string }) => e.path)).toEqual([
 			`${home}/git/transformers`
 		]);
@@ -56,13 +57,20 @@ describe('runFolderSearch', () => {
 	it('navigates a query with a path in it', async () => {
 		const home = '/Users/nav';
 
-		mockExecute.mockResolvedValueOnce({
-			base: `${home}/git`,
-			entries: [{ path: 'glory-ui', type: 'dir' }]
+		mockExecute.mockImplementation(async (_tool, params) => {
+			const { path } = params as Record<string, string>;
+			const inGit = path === `${home}/git`;
+			const wantsChildren = String((params as Record<string, unknown>).include) === '*';
+
+			if (inGit && !wantsChildren) return { base: path, entries: [{ path: 'glory-ui', type: 'dir' }] };
+			if (inGit && wantsChildren) return { base: path, entries: [] };
+
+			return { base: path, entries: [] };
 		});
 
 		const res = await runFolderSearch('git/transformers', home, signal());
 
+		// the query's parent narrows the scope to `<home>/git`
 		expect(mockExecute.mock.calls[0][1]).toMatchObject({
 			max_depth: SEARCH.PATH_NAV_MAX_DEPTH,
 			path: `${home}/git`
@@ -73,14 +81,20 @@ describe('runFolderSearch', () => {
 	it('allows for a typo when nothing matches exactly', async () => {
 		const home = '/Users/typo';
 
-		// only the looser typo globs carry this fragment
-		serve(home, '[lL][lL]*[aA]', {
-			[SEARCH.FUZZY_MAX_DEPTH]: ['git/transformers', 'git/all-data']
+		// the exact walk finds nothing; only a looser glob carries a hit
+		mockExecute.mockImplementation(async (_tool, params) => {
+			const { include, max_depth: depth, path } = params as Record<string, string | number>;
+
+			if (String(path) !== home) return { base: String(path), entries: [] };
+
+			if (!String(include).includes('[gG]*')) return { base: home, entries: [] };
+
+			return { base: home, entries: [{ path: 'git/glory-ui', type: 'dir' }] };
 		});
 
-		const res = await runFolderSearch('llana', home, signal());
+		const res = await runFolderSearch('glory', home, signal());
 
-		expect(res.entries.map((e) => e.path)).toEqual([`${home}/git/transformers`]);
+		expect(res.entries.map((e) => e.path)).toEqual([`${home}/git/glory-ui`]);
 	});
 
 	it('finds nothing for a name that is more than a typo away', async () => {
@@ -99,9 +113,14 @@ describe('runFolderSearch across platforms', () => {
 	it('navigates a backslash path under a Windows home', async () => {
 		const home = 'C:/Users/win';
 
-		mockExecute.mockResolvedValueOnce({
-			base: `${home}/git`,
-			entries: [{ path: 'transformers', type: 'dir' }]
+		mockExecute.mockImplementation(async (_tool, params) => {
+			const { path } = params as Record<string, string>;
+			const wantsChildren = String((params as Record<string, unknown>).include) === '*';
+
+			if (path === `${home}/git` && !wantsChildren)
+				return { base: path, entries: [{ path: 'transformers', type: 'dir' }] };
+
+			return { base: path, entries: [] };
 		});
 
 		const res = await runFolderSearch('git\\transformers', home, signal());
@@ -115,10 +134,13 @@ describe('runFolderSearch across platforms', () => {
 
 		mockExecute.mockImplementation(async (_tool, params) => {
 			const { max_depth: depth, path } = params as Record<string, string | number>;
+			const wantsChildren = String((params as Record<string, unknown>).include) === '*';
 
 			if (depth === SEARCH.MAX_DEPTH) throw new Error('network');
 
-			return { base: String(path), entries: [{ path: 'git/transformers', type: 'dir' }] };
+			return wantsChildren || path !== String(path)
+				? { base: String(path), entries: [] }
+				: { base: String(path), entries: [{ path: 'git/transformers', type: 'dir' }] };
 		});
 
 		const res = await runFolderSearch('transformers', home, signal());
@@ -129,7 +151,15 @@ describe('runFolderSearch across platforms', () => {
 	it('stops the typo search at the nearest depth that finds something', async () => {
 		const home = '/Users/near';
 
-		serve(home, '[lL][lL]*[aA]', { [SEARCH.SHALLOW_DEPTH]: ['git/transformers'] });
+		mockExecute.mockImplementation(async (_tool, params) => {
+			const { max_depth: depth, path } = params as Record<string, string | number>;
+
+			if (String(path) !== home) return { base: String(path), entries: [] };
+
+			return depth === SEARCH.SHALLOW_DEPTH
+				? { base: home, entries: [{ path: 'git/transformers', type: 'dir' }] }
+				: { base: home, entries: [] };
+		});
 
 		await runFolderSearch('llana', home, signal());
 
@@ -137,6 +167,8 @@ describe('runFolderSearch across platforms', () => {
 			([, params]) => (params as { max_depth: number }).max_depth
 		);
 
+		// the exact search runs first (shallow + deep), then the typo pass stops
+		// at the shallow depth that already found something
 		expect(depths).not.toContain(SEARCH.FUZZY_MAX_DEPTH);
 	});
 });

@@ -1,0 +1,68 @@
+name: CI
+
+# Builds, checks and tests every package in this repo on each push and pull
+# request. A run is never cancelled: each run gets its own concurrency group
+# and no matrix leg stops its siblings, so every result is reported.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-run-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  lib-ui:
+    name: lib/ui (@origin-corps/glory-ui)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: lib/ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: lib/ui/package-lock.json
+      - run: npm ci
+      - name: Check types
+        run: npm run check
+      - name: Unit tests (the node project; browser projects stay local)
+        run: npm run test:unit -- --run --project=server
+      - name: Build the package
+        run: npm run build
+
+  app:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [apps/chat, apps/code]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.app }}/package-lock.json
+      - run: npm ci
+      - name: Check types
+        run: npm run check
+      - name: Build (PWA assets and static site)
+        run: npm run build
+      - name: Unit tests
+        run: npm run test:unit -- --run

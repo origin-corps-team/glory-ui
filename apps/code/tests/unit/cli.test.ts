@@ -81,7 +81,7 @@ describe('glory-ui packages', () => {
 		const alias = await read('../../alias/package.json');
 
 		expect(app.private).toBeUndefined();
-		expect(app.bin['glory-ui']).toBe('bin/cli.js');
+		expect(app.bin['code']).toBe('bin/cli.js');
 		expect(alias.version).toBe(app.version);
 		expect(alias.dependencies[app.name]).toBe(app.version);
 	});

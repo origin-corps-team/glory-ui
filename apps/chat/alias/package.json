@@ -1,6 +1,6 @@
 {
 	"name": "@origin-corps/chat-glory-cli",
-	"version": "0.4.0",
+	"version": "0.0.1",
 	"description": "npx @origin-corps/chat-glory-cli: runs Glory UI, the chat app for transformers. Same as npx @origin-corps/chat-glory.",
 	"keywords": [
 		"transformers",
@@ -28,6 +28,6 @@
 		"node": ">=20"
 	},
 	"dependencies": {
-		"@origin-corps/chat-glory": "0.4.0"
+		"@origin-corps/chat-glory": "0.0.1"
 	}
 }

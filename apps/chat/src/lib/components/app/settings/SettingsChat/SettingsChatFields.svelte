@@ -4,8 +4,10 @@
 	import * as RadioGroup from '@origin-corps/glory-ui/ui/radio-group';
 	import * as Select from '@origin-corps/glory-ui/ui/select';
 	import { Switch } from '@origin-corps/glory-ui/ui/switch';
+	import { Button } from '@origin-corps/glory-ui/ui/button';
 	import { Textarea } from '@origin-corps/glory-ui/ui/textarea';
 	import { FlaskConical, RotateCcw } from '@lucide/svelte';
+	import { probeApiModel, readApiModelConfig } from '#lib/services/api-model.service.ts';
 	import {
 		SettingsChatParameterSourceIndicator,
 		SettingsInfoTooltip
@@ -30,6 +32,54 @@
 	}
 
 	let { fields, localConfig, onConfigChange, onThemeChange }: Props = $props();
+
+	// API model health: probe the gateway with the four fields as they are now.
+	// A probe runs when the settings open (once the model is configured), again
+	// when the URL, key or ID changes, and on the Check button.
+	type ApiModelHealth = { message: string; ok: boolean; ms: number };
+	let apiModelProbing = $state(false);
+	let apiModelResult = $state<ApiModelHealth | null>(null);
+	let probedFingerprint = '';
+
+	function apiModelFingerprint(): string {
+		return [
+			String(localConfig[SETTINGS_KEYS.API_MODEL_ID] ?? ''),
+			String(localConfig[SETTINGS_KEYS.API_MODEL_URL] ?? ''),
+			String(localConfig[SETTINGS_KEYS.API_MODEL_KEY] ?? '')
+		].join('\u0000');
+	}
+
+	async function checkApiModel() {
+		const config = readApiModelConfig((k) => localConfig[k as never]);
+
+		if (!config) {
+			apiModelResult = { message: 'Fill the model ID and the gateway URL first.', ok: false, ms: 0 };
+
+			return;
+		}
+
+		apiModelProbing = true;
+		apiModelResult = null;
+		probedFingerprint = apiModelFingerprint();
+
+		try {
+			apiModelResult = await probeApiModel(config);
+		} finally {
+			apiModelProbing = false;
+		}
+	}
+
+	// the auto-probe: skips while the fields are incomplete, reruns when the
+	// fields that decide the answer change
+	$effect(() => {
+		const fp = apiModelFingerprint();
+
+		if (!readApiModelConfig((k) => localConfig[k as never])) return;
+		if (fp === probedFingerprint) return;
+
+		void checkApiModel();
+	});
+
 
 	const fieldDefaults = useSettingsFieldDefaults(() => localConfig);
 	let currentModelParams = $derived(fieldDefaults.serverDefaults);
@@ -100,6 +150,48 @@
 					<p class="mt-1 text-caption text-muted-foreground">
 						{@html field.help || SETTING_CONFIG_INFO[field.key]}
 					</p>
+				{/if}
+
+				{#if field.key === SETTINGS_KEYS.API_MODEL_KEY}
+					<div class="mt-2 flex items-center gap-2">
+						<Button
+							disabled={apiModelProbing}
+							onclick={checkApiModel}
+							size="sm"
+							type="button"
+							variant="outline"
+						>
+							{apiModelProbing ? 'Checking…' : 'Check this model'}
+						</Button>
+
+						<!-- health dot: green answered, red refused, hollow while unknown -->
+						<span
+							aria-hidden="true"
+							class={[
+								'size-2 shrink-0 rounded-full',
+								apiModelProbing
+									? 'animate-pulse bg-amber-500'
+									: apiModelResult
+										? apiModelResult.ok
+											? 'bg-emerald-500'
+											: 'bg-destructive'
+										: 'border border-muted-foreground/50'
+							]}
+							title={apiModelResult?.message ?? 'Not checked yet'}
+						></span>
+
+						{#if apiModelResult}
+							<p
+								class={apiModelResult.ok
+									? 'text-caption text-emerald-600 dark:text-emerald-400'
+									: 'text-caption text-destructive'}
+							>
+								{apiModelResult.ok
+									? `Healthy · answered in ${apiModelResult.ms} ms`
+									: apiModelResult.message}
+							</p>
+						{/if}
+					</div>
 				{/if}
 			{:else if field.type === SettingsFieldType.TEXTAREA}
 				{#if field.label}

@@ -131,13 +131,13 @@ describe('runGlobSearchWithChildren with a relative path', () => {
 			const { path } = params as { path: string };
 
 			// the direct lookup navigates to the parent; the glob only sees deeper copies
-			return path === `${scope}/ui/lib`
+			return path === `${scope}/lib/ui`
 				? { base: path, entries: [{ path: 'voice', type: 'dir' }] }
 				: { base: scope, entries: [{ path: '.worktrees/a/lib/voice', type: 'dir' }] };
 		});
 
 		const res = await runGlobSearchWithChildren(
-			'ui/lib/voi',
+			'lib/ui/voi',
 			scope,
 			3,
 			50,
@@ -146,7 +146,7 @@ describe('runGlobSearchWithChildren with a relative path', () => {
 		);
 
 		expect(res.entries.map((e) => e.path)).toEqual([
-			`${scope}/lib/voice`,
+			`${scope}/lib/ui/voice`,
 			`${scope}/.worktrees/a/lib/voice`
 		]);
 	});
@@ -163,7 +163,7 @@ describe('runGlobSearchWithChildren with a relative path', () => {
 		});
 
 		const res = await runGlobSearchWithChildren(
-			'ui/lib/voi',
+			'lib/ui/voi',
 			scope,
 			3,
 			50,
@@ -232,20 +232,20 @@ describe('runGlobSearchWithChildren edge cases', () => {
 		mockExecute.mockImplementation(async (_tool, params) => {
 			const { path } = params as { path: string };
 
-			return path === `${scope}/ui/lib`
+			return path === `${scope}/lib/ui`
 				? { base: path, entries: [{ path: 'voice', type: 'dir' }] }
 				: { base: scope, entries: [] };
 		});
 
 		const res = await runGlobSearchWithChildren(
-			'ui\\lib\\voi',
+			'lib\\ui\\voi',
 			scope,
 			3,
 			50,
 			new AbortController().signal
 		);
 
-		expect(res.entries.map((e) => e.path)).toEqual([`${scope}/lib/voice`]);
+		expect(res.entries.map((e) => e.path)).toEqual([`${scope}/lib/ui/voice`]);
 	});
 
 	it('surfaces the deep search error when the direct lookup finds nothing', async () => {

@@ -233,11 +233,11 @@ describe('fuzzyDistance', () => {
 	});
 
 	it('counts a wrong, missing, extra or swapped character as one edit', () => {
-		expect(fuzzyDistance('transformers', 'llana')).toBe(1);
-		expect(fuzzyDistance('transformers', 'lama.')).toBe(0);
-		expect(fuzzyDistance('transformers', 'llma.')).toBe(1);
-		expect(fuzzyDistance('transformers', 'llamma')).toBe(1);
-		expect(fuzzyDistance('transformers', 'lalma')).toBe(1);
+		expect(fuzzyDistance('glory', 'glora')).toBe(1);
+		expect(fuzzyDistance('glory', 'glory')).toBe(0);
+		expect(fuzzyDistance('glory', 'glry')).toBe(1);
+		expect(fuzzyDistance('glory', 'glorry')).toBe(1);
+		expect(fuzzyDistance('glory', 'golry')).toBe(1);
 	});
 
 	it('grows with every further edit', () => {
@@ -255,8 +255,8 @@ describe('rankEntries with hidden folders', () => {
 	it('ranks regular folders above hidden ones, even an exact hidden match', () => {
 		expect(rankEntries(entries, 'transformers').map((e) => e.path)).toEqual([
 			'git/transformers',
-			'.config/glory',
-			'.glory-app'
+			'.glory-app',
+			'.config/glory'
 		]);
 	});
 

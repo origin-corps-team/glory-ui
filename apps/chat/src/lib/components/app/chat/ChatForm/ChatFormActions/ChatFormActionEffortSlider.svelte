@@ -388,7 +388,7 @@
 			{/each}
 
 			<span
-				class="pointer-events-none absolute top-1/2 rounded-lg bg-white shadow-md ring-1 ring-black/10"
+				class="pointer-events-none absolute top-1/2 rounded-lg bg-white shadow-(--elevation-surface) ring-1 ring-black/10"
 				style:left="{knobX}px"
 				style:width="{KNOB_W}px"
 				style:height="{KNOB_H}px"

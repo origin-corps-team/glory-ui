@@ -79,7 +79,7 @@ describe('filterModelOptions', () => {
 	});
 
 	it('matches the model id and the name', () => {
-		expect(filterModelOptions(options, 'transformers').map((item) => item.model)).toEqual([
+		expect(filterModelOptions(options, 'glory').map((item) => item.model)).toEqual([
 			'org/Glory-3-8B'
 		]);
 	});

@@ -84,7 +84,7 @@ describe('buildConversationTrace', () => {
 		);
 		const [header, ...lines] = jsonl.split('\n').map((line) => JSON.parse(line));
 
-		expect(header).toMatchObject({ harness: 'transformers', id: 'conv', type: 'session' });
+		expect(header).toMatchObject({ harness: 'glory', id: 'conv', type: 'session' });
 		expect(lines).toHaveLength(3);
 		expect(lines[0]).toMatchObject({ message: { content: 'm1', role: 'user' }, type: 'message' });
 	});

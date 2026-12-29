@@ -1,0 +1,146 @@
+name: Publish @origin-corps/code
+
+# Publishes @origin-corps/code and its short-command alias
+# @origin-corps/code-cli, always together, when their version is newer than the
+# one npm has. A PR that changes a version gets a dry run; a push to master
+# publishes. A run is never cancelled: each run gets its own group.
+#
+# Authentication uses npm trusted publishing (OIDC). Configure this workflow
+# file name as the trusted publisher of both packages on npmjs.com first; no
+# NPM_TOKEN secret is needed.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - 'apps/code/**'
+      - '.github/workflows/publish-code.yml'
+  pull_request:
+    branches: [main, master]
+    paths:
+      - 'apps/code/package.json'
+      - 'apps/code/alias/package.json'
+      - '.github/workflows/publish-code.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-run-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  app:
+    name: publish @origin-corps/code
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: apps/code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Read the local version
+        id: local
+        shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Read the published version
+        id: published
+        continue-on-error: true
+        shell: bash
+        run: echo "version=$(npm view @origin-corps/code version 2>/dev/null || echo 0.0.0)" >> "$GITHUB_OUTPUT"
+
+      - name: Decide whether this version is new
+        id: decide
+        shell: bash
+        run: |
+          if [ "${{ steps.local.outputs.version }}" = "${{ steps.published.outputs.version }}" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "@origin-corps/code ${{ steps.local.outputs.version }} is already on npm: nothing to publish."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "@origin-corps/code ${{ steps.local.outputs.version }} is new (npm has ${{ steps.published.outputs.version }})."
+          fi
+
+      - name: npm with trusted publishing support
+        if: steps.decide.outputs.publish == 'true' && github.event_name != 'pull_request'
+        run: npm install -g npm@latest
+
+      - name: Install
+        if: steps.decide.outputs.publish == 'true'
+        run: npm ci
+
+      - name: Build dist
+        if: steps.decide.outputs.publish == 'true'
+        run: npm run build
+
+      - name: The package must hold dist and no source maps
+        if: steps.decide.outputs.publish == 'true'
+        shell: bash
+        run: |
+          test -f dist/index.html
+          if ls dist/**/*.map >/dev/null 2>&1; then
+            echo 'dist holds source maps; the package must not.'
+            exit 1
+          fi
+
+      - name: Pack (dry run on a pull request)
+        if: steps.decide.outputs.publish == 'true' && github.event_name == 'pull_request'
+        run: npm pack --dry-run
+
+      - name: Publish the app
+        if: steps.decide.outputs.publish == 'true' && github.event_name != 'pull_request'
+        run: npm publish --access public
+
+  alias:
+    name: publish @origin-corps/code-cli
+    needs: app
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: apps/code/alias
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Read the local version
+        id: local
+        shell: bash
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: The alias must name the app versions that were just published
+        shell: bash
+        run: |
+          app="$(node -p "require('../package.json').version")"
+          alias="$(node -p "require('./package.json').version")"
+          dep="$(node -p "require('./package.json').dependencies['@origin-corps/code']")"
+          test "$app" = "$alias" && test "$app" = "$dep"
+
+      - name: Read the published version
+        id: published
+        continue-on-error: true
+        shell: bash
+        run: echo "version=$(npm view @origin-corps/code-cli version 2>/dev/null || echo 0.0.0)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish when the version is new
+        if: github.event_name != 'pull_request' && steps.local.outputs.version != steps.published.outputs.version
+        shell: bash
+        run: |
+          npm install -g npm@latest
+          npm publish --access public
