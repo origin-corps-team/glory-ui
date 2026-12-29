@@ -93,6 +93,11 @@ function loadRecentModels(): string[] {
 	}
 }
 
+/** The shown name: a file stem never carries its own capital, the composer's does. */
+function capitalise(name: string): string {
+	return name.length > 0 ? name[0].toUpperCase() + name.slice(1) : name;
+}
+
 class ModelsStore implements ModelPropsHost, ModelStatusHost {
 	error = $state<string | null>(null);
 	/**
@@ -608,14 +613,15 @@ class ModelsStore implements ModelPropsHost, ModelStatusHost {
 		const candidate = (segments.pop() ?? id).trim() || id;
 
 		// a server-supplied display name (no path separator, no weight extension) is already a name
-		if (!/\.(gguf|ggml|quant)$/i.test(candidate)) return candidate;
+		if (!/\.(gguf|ggml|quant)$/i.test(candidate)) return capitalise(candidate);
 
-		const parsed = ModelsService.parseModelId(candidate);
+		// strip the container extension first so the parser reads a clean stem:
+		// `tiny.quant` is a name with a file type, not a name with a version
+		const stem = candidate.replace(/\.(gguf|ggml|quant)$/i, '');
+		const parsed = ModelsService.parseModelId(stem);
 		const modelName = parsed.modelName?.replace(WEIGHT_FLAVOR_PREFIX_REGEX, '');
 
-		return modelName && modelName.trim().length > 0
-			? modelName
-			: candidate.replace(/\.(gguf|ggml|quant)$/i, '');
+		return capitalise(modelName && modelName.trim().length > 0 ? modelName : stem);
 	}
 
 	toggleFavorite(modelId: string): void {

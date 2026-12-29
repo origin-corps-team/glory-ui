@@ -22,6 +22,11 @@ describe('modelsStore.toDisplayName', () => {
 		);
 	});
 
+	it('capitalises a bare stem: tiny.quant reads Tiny', () => {
+		expect(modelsStore.toDisplayName('tiny.quant')).toBe('Tiny');
+		expect(modelsStore.toDisplayName('C:/Users/me/AppData/Local/Temp/fusion_server_quant/tiny.quant')).toBe('Tiny');
+	});
+
 	it('strips the quant; the parameter count is parsed out for its own chip', () => {
 		// ModelId.svelte draws parsed params beside the name, so the name is the family
 		expect(modelsStore.toDisplayName('/models/Llama-3-8B-Q4_K_M.gguf')).toBe('Llama-3');
