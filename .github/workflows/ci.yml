@@ -50,9 +50,13 @@ jobs:
           git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: lib/ui/package-lock.json
+      - name: Pin the npm that generated the lockfiles
+        # The lockfiles are written by npm 12 (the local toolchain); npm 10,
+        # which ships with Node 22, rejects them as out of sync.
+        run: npm install -g npm@12
       - run: npm ci
       - name: Check types
         run: npm run check
@@ -90,9 +94,11 @@ jobs:
           git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: ${{ matrix.app }}/package-lock.json
+      - name: Pin the npm that generated the lockfiles
+        run: npm install -g npm@12
       - run: npm ci
       - name: Check types
         run: npm run check

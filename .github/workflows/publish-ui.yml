@@ -48,7 +48,7 @@ jobs:
           git checkout -q FETCH_HEAD
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           registry-url: 'https://registry.npmjs.org'
 
       - name: Read the local version
@@ -77,6 +77,10 @@ jobs:
       - name: npm with trusted publishing support
         if: steps.decide.outputs.publish == 'true' && github.event_name != 'pull_request'
         run: npm install -g npm@latest
+
+      - name: Pin the npm that generated the lockfiles
+        if: steps.decide.outputs.publish == 'true'
+        run: npm install -g npm@12
 
       - name: Install
         if: steps.decide.outputs.publish == 'true'
