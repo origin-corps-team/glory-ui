@@ -110,9 +110,11 @@ export function useReasoningMenu(): UseReasoningMenuReturn {
 
 			const tokens = REASONING_EFFORT_TOKENS[level.value];
 
-			if (tokens === undefined) return null;
+			// an unlimited budget (Max, Ultra) says nothing: a label there only
+			// repeats the level's name
+			if (tokens === undefined || tokens === -1) return null;
 
-			return tokens === -1 ? 'Unlimited' : `Max ${tokens.toLocaleString()} tokens`;
+			return `Max ${tokens.toLocaleString()} tokens`;
 		}
 	};
 }

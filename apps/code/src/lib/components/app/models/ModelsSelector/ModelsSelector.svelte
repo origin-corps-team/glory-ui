@@ -6,7 +6,7 @@
 	import { Loader2 } from '@lucide/svelte';
 	import {
 		ChatFormActionEffortSlider,
-		ChatFormActionReasoning,
+
 		ModelId,
 		ModelsSelectorDropdown,
 		ModelsSelectorSheet
@@ -447,10 +447,9 @@
 		</Tooltip.Trigger>
 	</Tooltip.Root>
 
-	<!-- a lone model has no picker to hold the reasoning effort: it keeps the
-	     six-stop slider (Low..Ultra) and, for a thinking model, its own bulb -->
+	<!-- a lone model has no picker to hold the reasoning effort: the slider chip
+	     is the whole reasoning control (levels + slider in its dropdown) -->
 	{#if showReasoning}
 		<ChatFormActionEffortSlider />
-		<ChatFormActionReasoning />
 	{/if}
 {/if}

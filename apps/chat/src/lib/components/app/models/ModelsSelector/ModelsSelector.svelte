@@ -5,7 +5,7 @@
 	import * as Tooltip from '@origin-corps/glory-ui/ui/tooltip';
 	import { Loader2 } from '@lucide/svelte';
 	import {
-		ChatFormActionReasoning,
+		ChatFormActionEffortSlider,
 		ModelId,
 		ModelsSelectorDropdown,
 		ModelsSelectorSheet
@@ -446,8 +446,9 @@
 		</Tooltip.Trigger>
 	</Tooltip.Root>
 
-	<!-- a lone model has no picker to hold the reasoning effort: it keeps its own button -->
+	<!-- a lone model has no picker to hold the reasoning effort: the slider chip
+	     is the whole reasoning control (levels + slider in its dropdown) -->
 	{#if showReasoning}
-		<ChatFormActionReasoning />
+		<ChatFormActionEffortSlider />
 	{/if}
 {/if}

@@ -101,8 +101,17 @@
 		@apply border-border outline-ring/50;
 	}
 
+	/* OriginSans on everything by default, not only where a `font-sans` utility
+	   happens to be written: the body's font cascades into menus, dialogs and
+	   portals too, so no surface falls back to the system stack. */
+	html {
+		font-family: var(--font-sans);
+		font-optical-sizing: auto;
+	}
+
 	body {
 		@apply bg-background text-foreground antialiased;
+		font-family: inherit;
 	}
 
 	:where(code, pre, kbd, samp) {
