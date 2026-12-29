@@ -49,7 +49,9 @@
 			"vaul-svelte/*": ["./node_modules/vaul-svelte/*"],
 			"@lucide/svelte/icons/*": ["./node_modules/@lucide/svelte/dist/icons/*"],
 			"@origin-corps/glory-harness": ["../../lib/harness/src/index.ts"],
-			"@origin-corps/glory-harness/trace": ["../../lib/harness/src/trace/index.ts"]
+			"@origin-corps/glory-harness/trace": ["../../lib/harness/src/trace/index.ts"],
+			"@playwright/test": ["./node_modules/@playwright/test"],
+			"@playwright/test/*": ["./node_modules/@playwright/test/*"]
 		},
 		"sourceMap": true,
 		"strict": true
