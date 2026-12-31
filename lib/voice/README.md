@@ -1,7 +1,7 @@
 # @origin-corps/glory-voice
 
 Transformers Voice, the voice input of Glory UI, as a package: it records the microphone, shows its level as it goes, and
-turns speech into text through glory-server, live while the user speaks and once more over the whole recording when
+turns speech into text through fusion-server, live while the user speaks and once more over the whole recording when
 they stop. It also writes dictated text into a text field around what the user types. It has no UI and no
 dependencies; Glory UI (`@origin-corps/glory-ui/voice`) draws the voice parts. It lives in this repository at `lib/voice`.
 
@@ -46,7 +46,7 @@ In a Svelte app, `VoiceRecorder` from `@origin-corps/glory-voice/svelte` holds t
   and a WAV clip with its peaks when it stops.
 - **Signal:** a `SpeechDetector` that tells speech from the room, the pause detector built on it, and a gain that
   raises quiet speech for transcription and says when it stays too quiet.
-- **Transcription:** glory-server's realtime socket (`/v1/realtime`), with `/v1/audio/transcriptions` piece by piece
+- **Transcription:** fusion-server's realtime socket (`/v1/realtime`), with `/v1/audio/transcriptions` piece by piece
   when the socket is not there, and `transcribeClip` for a finished recording.
 - **Dictation:** `createDictation` and the `DictationSpan` under it.
 - **Support:** whether the browser can record, and why not, in words for the user (`VOICE_MICROPHONE_MESSAGE`, in

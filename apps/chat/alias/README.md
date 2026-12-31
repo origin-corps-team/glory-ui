@@ -1,6 +1,6 @@
 # @origin-corps/chat-glory-cli
 
-The short `glory-ui` command for [`@origin-corps/chat-glory`](https://www.npmjs.com/package/@origin-corps/chat-glory): `npx glory-ui` runs Glory UI, the chat app for Transformers-Fusion, on localhost; the browser talks to your glory-server directly.
+The short `glory-ui` command for [`@origin-corps/chat-glory`](https://www.npmjs.com/package/@origin-corps/chat-glory): `npx glory-ui` runs Glory UI, the chat app for Transformers-Fusion, on localhost; the browser talks to your fusion-server directly.
 
 ```bash
 npx glory-ui

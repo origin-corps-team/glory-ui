@@ -10,7 +10,7 @@ The UI of Transformers-Fusion: the packages in `lib` and the apps built on them.
 │   ├── demo/         @origin-corps/glory-demo: scripted demo videos for PRs and docs
 │   └── huggingface/  @origin-corps/glory-huggingface: a Hugging Face account, and sharing to it
 └── apps/
-    ├── chat/         the chat app that glory-server serves
+    ├── chat/         the chat app that fusion-server serves
     └── code/         the code workspace: chat plus the resizable right-side
                       panel (changes, files, background tasks)
 ```
@@ -18,7 +18,7 @@ The UI of Transformers-Fusion: the packages in `lib` and the apps built on them.
 - [`lib/ui`](lib/ui/README.md) draws the parts and handles interaction, with no business logic. It is built with
   `@sveltejs/package` and published to npm as `@origin-corps/glory-ui`. Apps in this repo skip the package: they compile
   its sources as part of their own build, so they hold no copy of a component, a token or a font.
-- [`lib/voice`](lib/voice/README.md) records the microphone and turns speech into text through glory-server, with no
+- [`lib/voice`](lib/voice/README.md) records the microphone and turns speech into text through fusion-server, with no
   UI: Glory UI draws the voice parts. It is plain TypeScript built with `tsc`, plus a Svelte entry
   (`@origin-corps/glory-voice/svelte`). Apps in this repo compile its sources too. It is not published to npm yet.
 - [`lib/harness`](lib/harness/README.md) is the agentic loop: plain TypeScript with no UI and no dependencies. An app
@@ -29,9 +29,9 @@ The UI of Transformers-Fusion: the packages in `lib` and the apps built on them.
 - [`lib/huggingface`](lib/huggingface/README.md) gives an app a Hugging Face account: signing in from the browser,
   and sharing a conversation to a dataset as an agent trace, with the components for both. It knows no app; apps in
   this repo compile its sources too. It is not published yet.
-- [`apps/chat`](apps/chat/README.md) talks to glory-server, stores conversations and runs the agentic loop through the
-  harness. CMake builds it into glory-server (see `scripts/ui-assets.cmake`), and it is published to npm as
-  `@origin-corps/chat-glory` (with `@origin-corps/chat-glory-cli` as its short `glory-ui` command), so `npx glory-ui` runs it against any glory-server.
+- [`apps/chat`](apps/chat/README.md) talks to fusion-server, stores conversations and runs the agentic loop through the
+  harness. CMake builds it into fusion-server (see `scripts/ui-assets.cmake`), and it is published to npm as
+  `@origin-corps/chat-glory` (with `@origin-corps/chat-glory-cli` as its short `glory-ui` command), so `npx glory-ui` runs it against any fusion-server.
 - [`apps/code`](apps/code/README.md) is the code workspace: the chat app plus a resizable right-side panel
   (Changes, Files, Background tasks), with file read/preview and diffs wired to the working directory the
   conversation runs in. Published to npm as `@origin-corps/code` (with `@origin-corps/code-cli` as its short `code` command).
@@ -64,7 +64,7 @@ SyntaxHighlightedCode and the Model UI), and `DESIGN.md`, `BRAND.md` and the ful
 
 Glory UI ships as one container image with both apps: the chat app on port 3000, the code app on port 3001,
 each served by its own CLI (Node built-ins only, no `node_modules` in the runtime image). The pages run in the
-browser and talk to the glory-server named with `--server` directly; the container serves files and forwards
+browser and talk to the fusion-server named with `--server` directly; the container serves files and forwards
 nothing.
 
 ```bash
@@ -100,7 +100,7 @@ cancelled.
 The package versions in the `package.json` files are still bumped by hand, with semver, alongside the tag: the
 version the app reports for itself (and the CLI prints) follows them.
 
-The app as bundled in glory-server is not versioned this way: it ships in every transformers release, as `b<build>`.
+The app as bundled in fusion-server is not versioned this way: it ships in every transformers release, as `b<build>`.
 
 ## Provenance
 

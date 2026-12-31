@@ -2,7 +2,7 @@
 version: alpha
 name: Glory UI - Matte Glass
 description: >-
-  Glory UI, the design system and components of Glory UI, the chat client glory-server
+  Glory UI, the design system and components of Glory UI, the chat client fusion-server
   bundles. Neutral and quiet: frosted matte surfaces with faint
   blue-grey hairlines, near-flat fills, and status colours for success, warning, error and info. Tokens come in
   three tiers: primitives, semantic tokens (with a "-dark" twin where dark mode differs) and components. The colors, typography and
@@ -736,7 +736,7 @@ here; if something really is missing, add it here first.
 ## Overview
 
 **Glory UI** is the design system and component library this file describes. **Glory UI**,
-built from it, is the local, private chat client that glory-server bundles, and the native
+built from it, is the local, private chat client that fusion-server bundles, and the native
 Transformers apps (Transformers for Mac, Transformers for Windows) open it in their own window. It should feel calm
 and tool-like: neutral greys, plenty of space, and surfaces that read as frosted matte glass
 rather than shiny plastic. Depth comes from blur, a faint hairline edge and soft shadows,
@@ -744,7 +744,7 @@ never from strong gradients. Colour is reserved for meaning: the status colours 
 warning, error and info), destructive actions, and the content itself.
 
 There are three layers between a person and a model: the **model** (the weights, a GGUF
-file), the **service** (the server that runs inference: transformers and glory-server) and the
+file), the **service** (the server that runs inference: transformers and fusion-server) and the
 **application** (the harness, the UI and UX). The harness, the agentic loop, is its own headless
 package, Transformers Harness (`@origin-corps/glory-harness`), next to Glory UI (`@origin-corps/glory-ui`). Glory UI and Glory UI are the application
 layer. Running all three locally is the point: people choose their model and keep their

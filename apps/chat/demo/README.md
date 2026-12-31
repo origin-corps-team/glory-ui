@@ -6,8 +6,8 @@ Glory UI's fixtures for the demo harness in [`lib/demo`](../../../lib/demo/READM
 demo/
 ├── cli.ts                demo:pr, demo:docs and demo:traces
 ├── helpers.ts            `test` with Chat's fixtures and the `demo` fixture
-├── playwright.config.ts  the servers: fixture MCP servers, glory-server, vite and Storybook
-├── fixtures/             fixture MCP servers, seeded settings, demo conversations, a mocked glory-server
+├── playwright.config.ts  the servers: fixture MCP servers, fusion-server, vite and Storybook
+├── fixtures/             fixture MCP servers, seeded settings, demo conversations, a mocked fusion-server
 └── videos/               output (git-ignored)
 ```
 
@@ -25,9 +25,9 @@ Settings come from `apps/chat/.env` (see `.env.example`).
 
 Scripts get `test` and `expect` from `helpers.ts` without importing them. Use `test.use({ settings, startPath })` to seed other settings or start on another route, and `chats: <n>` to add empty conversations to the library.
 
-### A mocked glory-server
+### A mocked fusion-server
 
-`test.use({ mockServer: { models: ['org/Model-GGUF:Q4_K_M'], reply: 'A **Markdown** reply' } })` answers glory-server's endpoints in the browser (`fixtures/glory-server.ts`): the model list, props, model loading, tools and a streamed reply. Nothing reaches the server and no model loads, so a demo that sends a message looks the same on every machine. `tests/e2e` checks call `mockTransformersServer(page)` directly, since the e2e build runs without a server.
+`test.use({ mockServer: { models: ['org/Model-GGUF:Q4_K_M'], reply: 'A **Markdown** reply' } })` answers fusion-server's endpoints in the browser (`fixtures/fusion-server.ts`): the model list, props, model loading, tools and a streamed reply. Nothing reaches the server and no model loads, so a demo that sends a message looks the same on every machine. `tests/e2e` checks call `mockTransformersServer(page)` directly, since the e2e build runs without a server.
 
 ### Storybook stories
 
@@ -56,4 +56,4 @@ DEMO_TRACES_DATASET='<owner>/chat-glory-demo-traces'
 
 ## Servers
 
-The config starts, or reuses when already running, the fixture MCP servers on `:8765`, `glory-server` on `:9931` (`build/bin/glory-server` in router mode with `--tools all`, so demos can pick any model in the local cache), the UI's vite dev server and, with `DEMO_STORYBOOK`, a Storybook. Scripts that send messages to the real server need at least one model; `mockServer` needs none.
+The config starts, or reuses when already running, the fixture MCP servers on `:8765`, `fusion-server` on `:9931` (`build/bin/fusion-server` in router mode with `--tools all`, so demos can pick any model in the local cache), the UI's vite dev server and, with `DEMO_STORYBOOK`, a Storybook. Scripts that send messages to the real server need at least one model; `mockServer` needs none.

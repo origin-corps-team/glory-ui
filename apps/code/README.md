@@ -15,7 +15,7 @@ default), and the full tool family so a model can read, edit and run inside the 
     opens its unified diff (`git diff HEAD`, or the file itself for an untracked one).
   - *Background tasks* shows the conversation's running tasks (the `background_task` tool).
 - **The full tool family**: read/write/edit, glob/grep, shell, background tasks, get_info (from
-  glory-server) plus `web_fetch`, `web_search`, `spawn_subagent`, `todo_write` and
+  fusion-server) plus `web_fetch`, `web_search`, `spawn_subagent`, `todo_write` and
   `notebook_edit` on the app side.
 - **`/` menu with two categories**: **Commands** (the built-in slash commands) and **Skills**
   (every unique skill installed on the build machine — Claude Code built-ins, the device skills,
@@ -29,7 +29,7 @@ npm run dev    # http://127.0.0.1:5181, proxying /api to http://localhost:9931
 ```
 
 Point it at another server with `VITE_PUBLIC_SERVER_ORIGIN=http://host:port npm run dev`, and
-build with `npm run build` for a static host or glory-server.
+build with `npm run build` for a static host or fusion-server.
 
 It is published to npm as `@origin-corps/code`, with `@origin-corps/code-cli` as its short
 `code` command: `npx @origin-corps/code` serves the prebuilt app on localhost, the same way the

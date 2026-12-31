@@ -1,8 +1,8 @@
 # Glory UI
 
-Glory UI is the chat app for Transformers-Fusion: a web interface for glory-server, built with SvelteKit on [Glory UI](../../lib/ui/README.md) (`@origin-corps/glory-ui`), the design system in `lib/ui`. glory-server embeds it, and `npx @origin-corps/chat-glory` runs it anywhere.
+Glory UI is the chat app for Transformers-Fusion: a web interface for fusion-server, built with SvelteKit on [Glory UI](../../lib/ui/README.md) (`@origin-corps/glory-ui`), the design system in `lib/ui`. fusion-server embeds it, and `npx @origin-corps/chat-glory` runs it anywhere.
 
-It works with a glory-server in either mode: **MODEL** (one model) or **ROUTER** (many models, loaded and unloaded on demand).
+It works with a fusion-server in either mode: **MODEL** (one model) or **ROUTER** (many models, loaded and unloaded on demand).
 
 ## Contents
 
@@ -19,15 +19,15 @@ It works with a glory-server in either mode: **MODEL** (one model) or **ROUTER**
 Glory UI ships as a Docker image, `ghcr.io/<owner>/glory-ui`, and as the npm packages `@origin-corps/chat-glory` and `@origin-corps/chat-glory-cli` (its short `glory-ui` command), which serve the prebuilt app as static files on localhost or write them to a folder for any static file server (see [Self-hosting](#self-hosting)). It brings no server and no models of its own. The CLI needs Node.js 20 or later; the image needs Docker only.
 
 ```bash
-npx @origin-corps/chat-glory                              # serve it on http://127.0.0.1:3000 for glory-server on :9931
-npx @origin-corps/chat-glory --server http://localhost:8080 # for a glory-server elsewhere
+npx @origin-corps/chat-glory                              # serve it on http://127.0.0.1:3000 for fusion-server on :9931
+npx @origin-corps/chat-glory --server http://localhost:8080 # for a fusion-server elsewhere
 npx glory-ui --host 0.0.0.0 --no-open                    # the short command, reachable from other devices
 npx glory-ui build                                       # write the static app to ./chat-glory-app instead
 ```
 
 | Flag                              | Default     | What it does                                                                                |
 | --------------------------------- | ----------- | ------------------------------------------------------------------------------------------- |
-| `--server <url>`                  | `:9931`     | The glory-server the app talks to, e.g. `http://localhost:8080`; also for `build`           |
+| `--server <url>`                  | `:9931`     | The fusion-server the app talks to, e.g. `http://localhost:8080`; also for `build`           |
 | `--port <n>`                      | `3000`      | Fixed, so the origin, and the chats the browser stores under it, stay the same between runs |
 | `--host <addr>`                   | `127.0.0.1` | `0.0.0.0` to open it to the LAN                                                             |
 | `--open` / `--no-open`            | open        | Opens the default browser once it listens                                                   |
@@ -35,19 +35,19 @@ npx glory-ui build                                       # write the static app 
 
 The bare command is the documented form; `start` is accepted as an alias for it. `build` takes `--out <dir>` (default `./chat-glory-app`) and `--force`, which lets it write into a folder that is not empty.
 
-How it works: the CLI only serves the files of `dist`, with glory-server's headers for the UI (`index.html` cross-origin isolated, the PWA files revalidated, hashed assets cached for good), and forwards nothing. The browser talks to the glory-server named with `--server` directly, so glory-server's own rules apply: start it with `--cors-origins http://127.0.0.1:3000` (the address you open) when it restricts origins, as it does with tools or MCP enabled, and with `--api-key` when it is reachable from the LAN. An `http://` page like this one can reach a plain `http://` glory-server on the LAN, which an `https://` page cannot.
+How it works: the CLI only serves the files of `dist`, with fusion-server's headers for the UI (`index.html` cross-origin isolated, the PWA files revalidated, hashed assets cached for good), and forwards nothing. The browser talks to the fusion-server named with `--server` directly, so fusion-server's own rules apply: start it with `--cors-origins http://127.0.0.1:3000` (the address you open) when it restricts origins, as it does with tools or MCP enabled, and with `--api-key` when it is reachable from the LAN. An `http://` page like this one can reach a plain `http://` fusion-server on the LAN, which an `https://` page cannot.
 
 ## Self-hosting
 
-The app is static and uses relative paths and a hash router, so any static host can serve it at any path. `npx @origin-corps/chat-glory build --out <dir>` writes the files (as does `npm run build` here, to `dist`); serve them with any static file server, for example `npx http-server chat-glory-app -p 3000`. Send the headers listed above with `index.html` and the PWA files, so the app behaves as it does under glory-server (see [Cross-origin isolation](#cross-origin-isolation)).
+The app is static and uses relative paths and a hash router, so any static host can serve it at any path. `npx @origin-corps/chat-glory build --out <dir>` writes the files (as does `npm run build` here, to `dist`); serve them with any static file server, for example `npx http-server chat-glory-app -p 3000`. Send the headers listed above with `index.html` and the PWA files, so the app behaves as it does under fusion-server (see [Cross-origin isolation](#cross-origin-isolation)).
 
-The app reaches the glory-server on its own origin by default (glory-server serves it with `--path`, or your reverse proxy puts the API next to the files). To host it apart from glory-server, name the server in `config.json`, the file next to `index.html`:
+The app reaches the fusion-server on its own origin by default (fusion-server serves it with `--path`, or your reverse proxy puts the API next to the files). To host it apart from fusion-server, name the server in `config.json`, the file next to `index.html`:
 
 ```json
 { "server": "http://localhost:8080" }
 ```
 
-`npx glory-ui build --server <url>` writes that file, and `npx glory-ui` answers it without one, with `--server <url>` or else glory-server's default port on the host the page is opened from. The app reads it on every start, past its caches, so a host can change it without a new build. That glory-server needs `--cors-origins` for the app's address when it restricts origins.
+`npx glory-ui build --server <url>` writes that file, and `npx glory-ui` answers it without one, with `--server <url>` or else fusion-server's default port on the host the page is opened from. The app reads it on every start, past its caches, so a host can change it without a new build. That fusion-server needs `--cors-origins` for the app's address when it restricts origins.
 
 ## Features
 
@@ -55,12 +55,12 @@ The app reaches the glory-server on its own origin by default (glory-server serv
 - **Attachments** - images, PDFs (as text or as pages for vision models), audio and text files, by drag and drop or paste
 - **Rendering** - Markdown (GFM), code highlighting, KaTeX math and Mermaid diagrams
 - **Models** - in ROUTER mode, a selector and a models manager: load and unload, downloads, Discover from the Hugging Face Hub, favorites and hidden models
-- **Tools** - built-in browser tools, glory-server's tools and MCP servers, each behind a permission prompt
+- **Tools** - built-in browser tools, fusion-server's tools and MCP servers, each behind a permission prompt
 - **Everywhere** - light and dark themes, phone layouts, installable as a PWA, keyboard shortcuts (`Ctrl/Cmd+K` search, `Shift+Ctrl/Cmd+O` new chat, `Ctrl/Cmd+B` sidebar, `Esc` stop the reply)
 
 ## Development
 
-You need Node.js 20 or later and a glory-server to talk to.
+You need Node.js 20 or later and a fusion-server to talk to.
 
 ```bash
 cd apps/chat
@@ -68,7 +68,7 @@ npm ci
 npm run dev     # the app on http://localhost:5173, Storybook on http://localhost:6006
 ```
 
-The dev server forwards the API (`/v1`, `/props`, `/models`, `/tools`, `/slots`, `/cors-proxy`) to glory-server on `http://localhost:9931`, or to `VITE_PUBLIC_SERVER_ORIGIN` when it is set.
+The dev server forwards the API (`/v1`, `/props`, `/models`, `/tools`, `/slots`, `/cors-proxy`) to fusion-server on `http://localhost:9931`, or to `VITE_PUBLIC_SERVER_ORIGIN` when it is set.
 
 | Command               | What it does                                                    |
 | --------------------- | --------------------------------------------------------------- |
@@ -78,7 +78,7 @@ The dev server forwards the API (`/v1`, `/props`, `/models`, `/tools`, `/slots`,
 | `npm run test:unit`   | Unit tests (Vitest, `tests/unit`)                               |
 | `npm run test:client` | Component tests in the browser (Vitest, `tests/client`)         |
 | `npm run test:ui`     | Storybook stories run as tests (`tests/stories`)                |
-| `npm run test:e2e`    | End-to-end tests (Playwright, `tests/e2e`), with a glory-server |
+| `npm run test:e2e`    | End-to-end tests (Playwright, `tests/e2e`), with a fusion-server |
 | `npm run storybook`   | Storybook on its own                                            |
 
 Locally the browser tests run in your installed Google Chrome; CI uses Playwright's bundled Chromium.
@@ -88,7 +88,7 @@ Locally the browser tests run in your installed Google Chrome; CI uses Playwrigh
 Glory UI is the first app on Glory UI, and the reference for the line between library and app: **Glory UI draws and handles interaction, the app decides what happens.**
 
 - **In Glory UI:** components, design tokens, fonts and surfaces, and the logic inside them (keyboard navigation, validation as you type, formatting a file size). Components take data in and report what the user did out.
-- **In Glory UI:** talking to glory-server, storing conversations, the agentic loop and its tool permissions, MCP servers, managing models, settings.
+- **In Glory UI:** talking to fusion-server, storing conversations, the agentic loop and its tool permissions, MCP servers, managing models, settings.
 
 The app imports the library as `@origin-corps/glory-ui/ui/<name>` and compiles its sources in its own build, with no install of the library (see `scripts/vite-plugin-glory-ui.ts`). Data flows one way, through these layers:
 
@@ -102,8 +102,8 @@ The app imports the library as `@origin-corps/glory-ui/ui/<name>` and compiles i
 | Hooks          | `src/lib/hooks`           | View logic between components and stores: scroll, drag and drop, pickers, keyboard                        |
 | Stores         | `src/lib/stores`          | Application state as Svelte 5 runes: chat, conversations, the agentic loop, tools, models, settings       |
 | Agentic loop   | `lib/harness`          | Transformers Harness: streams a turn, runs the tools the model called, repeats until it answers without one      |
-| Services       | `src/lib/services`        | Stateless I/O: the glory-server API, IndexedDB, MCP, the Hugging Face Hub, the tool sandbox               |
-| Storage + API  | the browser, glory-server | IndexedDB and localStorage; glory-server's `/v1`, `/props`, `/models`, `/tools`, `/slots`                 |
+| Services       | `src/lib/services`        | Stateless I/O: the fusion-server API, IndexedDB, MCP, the Hugging Face Hub, the tool sandbox               |
+| Storage + API  | the browser, fusion-server | IndexedDB and localStorage; fusion-server's `/v1`, `/props`, `/models`, `/tools`, `/slots`                 |
 
 ```mermaid
 flowchart LR
@@ -113,7 +113,7 @@ flowchart LR
     Hooks --> Stores
     Stores --> Services
     Services --> DB[("IndexedDB, localStorage")]
-    Services --> API["glory-server"]
+    Services --> API["fusion-server"]
     Components -. "imports" .-> UI["Glory UI"]
     Stores -. "reactive state" .-> Components
 ```
@@ -125,7 +125,7 @@ sequenceDiagram
     participant User
     participant Stores
     participant DB as IndexedDB
-    participant API as glory-server
+    participant API as fusion-server
 
     Note over Stores,API: on start
     Stores->>API: GET /props, then the model list
@@ -155,19 +155,19 @@ sequenceDiagram
 
 ### Cross-origin isolation
 
-glory-server serves the UI with `Cross-Origin-Embedder-Policy: require-corp` and `Cross-Origin-Opener-Policy: same-origin`, so every cross-origin asset needs the other origin's consent. Hugging Face Hub avatars and metadata are requested in CORS mode, which the Hub allows. MCP server icons and search-result favicons go through glory-server's `/cors-proxy` when it runs with `--ui-mcp-proxy`, and fall back to a bundled icon otherwise.
+fusion-server serves the UI with `Cross-Origin-Embedder-Policy: require-corp` and `Cross-Origin-Opener-Policy: same-origin`, so every cross-origin asset needs the other origin's consent. Hugging Face Hub avatars and metadata are requested in CORS mode, which the Hub allows. MCP server icons and search-result favicons go through fusion-server's `/cors-proxy` when it runs with `--ui-mcp-proxy`, and fall back to a bundled icon otherwise.
 
 ## Build and embedding
 
 `npm run build` generates the PWA icons, bundles the app with Vite and writes it to `dist/` (or to `TRANSFORMERS_UI_OUT_DIR`) as static files: `index.html`, one JS and one CSS bundle under `_app/`, the service worker, the web manifest and `build.json` with the version (`TRANSFORMERS_BUILD_NUMBER`, `b0000` locally). Paths are relative and routing uses the URL hash, so `dist` works from any path.
 
-glory-server embeds it: when glory-server is built, `scripts/ui-assets.cmake` takes `apps/chat/dist` if it exists, runs `npm run build` if `TRANSFORMERS_BUILD_UI` is on, or downloads the release's prebuilt `dist.tar.gz` from Hugging Face, and compiles every file into the binary. The same `dist` is what `npx @origin-corps/chat-glory` serves.
+fusion-server embeds it: when fusion-server is built, `scripts/ui-assets.cmake` takes `apps/chat/dist` if it exists, runs `npm run build` if `TRANSFORMERS_BUILD_UI` is on, or downloads the release's prebuilt `dist.tar.gz` from Hugging Face, and compiles every file into the binary. The same `dist` is what `npx @origin-corps/chat-glory` serves.
 
-**Plain chat and agent mode.** Glory UI is a plain chat, a message and its reply with reasoning when the model gives it, unless glory-server offers the agentic features: its built-in tools or its proxy, which `glory-server --agent` turns on together. `glory-server --ui-agent` turns agent mode on with neither: the model gets only the tools that run in the browser, and MCP servers the browser reaches itself. The app reads this from `/props` and `/tools`. With them it adds glory-server's tools, the working folder and the Agent settings. A plain chat still runs the agentic loop for the tools that run in the browser, and for the MCP servers' while Enable MCP is on, with the tools menu and the Tools settings for them. Tool calls in earlier conversations still display.
+**Plain chat and agent mode.** Glory UI is a plain chat, a message and its reply with reasoning when the model gives it, unless fusion-server offers the agentic features: its built-in tools or its proxy, which `fusion-server --agent` turns on together. `fusion-server --ui-agent` turns agent mode on with neither: the model gets only the tools that run in the browser, and MCP servers the browser reaches itself. The app reads this from `/props` and `/tools`. With them it adds fusion-server's tools, the working folder and the Agent settings. A plain chat still runs the agentic loop for the tools that run in the browser, and for the MCP servers' while Enable MCP is on, with the tools menu and the Tools settings for them. Tool calls in earlier conversations still display.
 
 **Chat-only build.** `VITE_PUBLIC_AGENTIC=false npm run build` builds an app that is a plain chat for every server, and `npm run dev:chat-only` runs the dev server the same way. Transformers Harness's loop is left out of its bundle.
 
-**Sharing to Hugging Face.** Sharing a conversation to a Hugging Face dataset, and the sign-in it needs, is in the builds we release: the prebuilt UI glory-server downloads, the glory-server Docker images and the npm package. A build of your own leaves it out unless you ask for it: `npm run build` bundles an app without `@origin-corps/glory-huggingface`, whose sign-in, upload and dialogs are then not in it, and the app offers no sharing; `VITE_PUBLIC_HUGGING_FACE=true npm run build` bundles one with it. The dev server, the tests and Storybook have it. To embed a UI with it that glory-server builds from source (`-DTRANSFORMERS_BUILD_UI=ON`), configure with `-DTRANSFORMERS_UI_HUGGING_FACE=ON`; it builds again when the option changes, and the default prebuilt UI has the sharing whatever the option. A Docker image takes `--build-arg VITE_PUBLIC_HUGGING_FACE=true`. A `dist/` you put in `apps/chat` is embedded as it is.
+**Sharing to Hugging Face.** Sharing a conversation to a Hugging Face dataset, and the sign-in it needs, is in the builds we release: the prebuilt UI fusion-server downloads, the fusion-server Docker images and the npm package. A build of your own leaves it out unless you ask for it: `npm run build` bundles an app without `@origin-corps/glory-huggingface`, whose sign-in, upload and dialogs are then not in it, and the app offers no sharing; `VITE_PUBLIC_HUGGING_FACE=true npm run build` bundles one with it. The dev server, the tests and Storybook have it. To embed a UI with it that fusion-server builds from source (`-DTRANSFORMERS_BUILD_UI=ON`), configure with `-DTRANSFORMERS_UI_HUGGING_FACE=ON`; it builds again when the option changes, and the default prebuilt UI has the sharing whatever the option. A Docker image takes `--build-arg VITE_PUBLIC_HUGGING_FACE=true`. A `dist/` you put in `apps/chat` is embedded as it is.
 
 ```text
 apps/chat/
@@ -184,7 +184,7 @@ apps/chat/
 
 ## Releasing
 
-The release is a version tag (`0.0.1`, no `v`): [`docker-release.yml`](../../.github/workflows/docker-release.yml) builds the repository's one [`Dockerfile`](../../Dockerfile) and publishes `ghcr.io/<owner>/glory-ui:<version>` with a GitHub Release titled with the version alone (see [Releases](../../README.md#releases)). That image carries both apps: this one on port 3000, the code app on port 3001, each served the same way the CLI serves it; `--server` points the browser at a glory-server.
+The release is a version tag (`0.0.1`, no `v`): [`docker-release.yml`](../../.github/workflows/docker-release.yml) builds the repository's one [`Dockerfile`](../../Dockerfile) and publishes `ghcr.io/<owner>/glory-ui:<version>` with a GitHub Release titled with the version alone (see [Releases](../../README.md#releases)). That image carries both apps: this one on port 3000, the code app on port 3001, each served the same way the CLI serves it; `--server` points the browser at a fusion-server.
 
 The npm packages (`@origin-corps/chat-glory` and `@origin-corps/chat-glory-cli` in `alias/`) carry the same version as the tag. Their `package.json` versions are bumped by hand; a unit test (`tests/unit/cli.test.ts`) fails when the app and the alias drift apart. They are packed locally for a try:
 
