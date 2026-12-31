@@ -62,21 +62,20 @@ SyntaxHighlightedCode and the Model UI), and `DESIGN.md`, `BRAND.md` and the ful
 
 ## Docker
 
-Each app ships as a container image: the static app served by its own CLI (Node built-ins only, no
-`node_modules` in the runtime image). The page runs in the browser and talks to the glory-server named with
-`--server` directly; the container serves files and forwards nothing.
+Glory UI ships as one container image with both apps: the chat app on port 3000, the code app on port 3001,
+each served by its own CLI (Node built-ins only, no `node_modules` in the runtime image). The pages run in the
+browser and talk to the glory-server named with `--server` directly; the container serves files and forwards
+nothing.
 
 ```bash
-docker build -f apps/chat/Dockerfile -t glory-ui .       # from the repository root
-docker run --rm -p 3000:3000 glory-ui --server http://host.docker.internal:9931
-
-docker build -f apps/code/Dockerfile -t code-glory .
-docker run --rm -p 3000:3000 code-glory --server http://host.docker.internal:9931
+docker build -t glory-ui .       # from the repository root
+docker run --rm -p 3000:3000 -p 3001:3001 glory-ui --server http://host.docker.internal:9931
 ```
 
-The build context is the repository root because the app compiles the `lib/` packages' sources in its own build;
-`.dockerignore` keeps local `node_modules` and build output out of the context. Published images live on the
-GitHub Container Registry, one per app, tagged with the release version.
+Flags after the image name go to both CLIs. The build context is the repository root because each app compiles
+the `lib/` packages' sources in its own build; `.dockerignore` keeps local `node_modules` and build output out
+of the context. The published image lives on the GitHub Container Registry as `ghcr.io/<owner>/glory-ui`,
+tagged with the release version.
 
 ## CI
 
@@ -87,16 +86,16 @@ never stops its sibling. Browser tests (Playwright) stay local for now; the unit
 ## Releases
 
 Releases are Docker images on the GitHub Container Registry, with a GitHub Release beside the tag. Push a
-`v<version>` tag and `.github/workflows/docker-release.yml` builds and publishes:
+version tag — `0.0.1`, no `v` — and `.github/workflows/docker-release.yml` builds and publishes one image with
+both apps in it:
 
-| App | Image |
+| Image | Apps |
 | --- | --- |
-| Glory UI (chat) | `ghcr.io/<owner>/glory-ui:<version>` |
-| Code Glory (code) | `ghcr.io/<owner>/glory-ui-code:<version>` |
+| `ghcr.io/<owner>/glory-ui:<version>` | the chat app on port 3000, the code app on port 3001 |
 
-The tag also gets a GitHub Release listing those images, and `:latest` follows the newest tag. A manual run of
-the workflow builds the same images with a `sha-` tag only, for a try without a release. No run is ever cancelled;
-one app failing never stops the other.
+The tag also gets a GitHub Release titled with the version alone, and `:latest` follows the newest tag. A manual
+run of the workflow builds the same image with a `sha-` tag only, for a try without a release. No run is ever
+cancelled.
 
 The package versions in the `package.json` files are still bumped by hand, with semver, alongside the tag: the
 version the app reports for itself (and the CLI prints) follows them.

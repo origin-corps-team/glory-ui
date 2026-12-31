@@ -184,7 +184,7 @@ apps/chat/
 
 ## Releasing
 
-The release is a `v<version>` tag: [`docker-release.yml`](../../.github/workflows/docker-release.yml) builds [`Dockerfile`](Dockerfile) and publishes `ghcr.io/<owner>/glory-ui:<version>`, with a GitHub Release beside the tag (see [Releases](../../README.md#releases)). The image serves the app the same way the CLI does; `--server` points the browser at a glory-server.
+The release is a version tag (`0.0.1`, no `v`): [`docker-release.yml`](../../.github/workflows/docker-release.yml) builds the repository's one [`Dockerfile`](../../Dockerfile) and publishes `ghcr.io/<owner>/glory-ui:<version>` with a GitHub Release titled with the version alone (see [Releases](../../README.md#releases)). That image carries both apps: this one on port 3000, the code app on port 3001, each served the same way the CLI serves it; `--server` points the browser at a glory-server.
 
 The npm packages (`@origin-corps/chat-glory` and `@origin-corps/chat-glory-cli` in `alias/`) carry the same version as the tag. Their `package.json` versions are bumped by hand; a unit test (`tests/unit/cli.test.ts`) fails when the app and the alias drift apart. They are packed locally for a try:
 

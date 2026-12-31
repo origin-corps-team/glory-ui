@@ -85,9 +85,9 @@ shows in the app at once and the app keeps no copy of a component or a token. Fo
 
 ## Releases
 
-The release is a `v<version>` tag: [`docker-release.yml`](../../.github/workflows/docker-release.yml) builds and
-publishes both apps as container images on the GitHub Container Registry, and creates the GitHub Release beside the
-tag (see [Releases](../../README.md#releases)). The library follows the tag: bump the version in `package.json`
+The release is a version tag (`0.0.1`, no `v`): [`docker-release.yml`](../../.github/workflows/docker-release.yml)
+builds the repository's one `Dockerfile` — both apps in one image — and publishes it on the GitHub Container
+Registry, with the GitHub Release beside the tag (see [Releases](../../README.md#releases)). The library follows the tag: bump the version in `package.json`
 together with the change that should ship.
 
 - `npm version <patch|minor> --no-git-tag-version` and commit: it moves `package.json` and both version fields of the
