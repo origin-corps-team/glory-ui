@@ -60,6 +60,24 @@ The split between library and app is not finished. The app takes its tokens, fon
 from `lib/ui`, but still has its own versions of what the library holds above those (ActionIcon, SearchInput, Logo,
 SyntaxHighlightedCode and the Model UI), and `DESIGN.md`, `BRAND.md` and the full Storybook still sit beside the app.
 
+## Docker
+
+Each app ships as a container image: the static app served by its own CLI (Node built-ins only, no
+`node_modules` in the runtime image). The page runs in the browser and talks to the glory-server named with
+`--server` directly; the container serves files and forwards nothing.
+
+```bash
+docker build -f apps/chat/Dockerfile -t glory-ui .       # from the repository root
+docker run --rm -p 3000:3000 glory-ui --server http://host.docker.internal:9931
+
+docker build -f apps/code/Dockerfile -t code-glory .
+docker run --rm -p 3000:3000 code-glory --server http://host.docker.internal:9931
+```
+
+The build context is the repository root because the app compiles the `lib/` packages' sources in its own build;
+`.dockerignore` keeps local `node_modules` and build output out of the context. Published images live on the
+GitHub Container Registry, one per app, tagged with the release version.
+
 ## CI
 
 `.github/workflows/ci.yml` builds, type-checks and unit-tests `lib/ui` and both apps on every push and pull request
@@ -68,18 +86,20 @@ never stops its sibling. Browser tests (Playwright) stay local for now; the unit
 
 ## Releases
 
-The npm packages are versioned by hand, with semver, and published from this repo's release process:
+Releases are Docker images on the GitHub Container Registry, with a GitHub Release beside the tag. Push a
+`v<version>` tag and `.github/workflows/docker-release.yml` builds and publishes:
 
-| Package | Version in | Published by |
-| --- | --- | --- |
-| `@origin-corps/glory-ui` | `lib/ui/package.json` | `.github/workflows/publish-ui.yml` |
-| `@origin-corps/chat-glory` and `@origin-corps/chat-glory-cli` | `apps/chat/package.json` and `apps/chat/alias/package.json`, always the same | `.github/workflows/publish-chat.yml` |
-| `@origin-corps/code` and `@origin-corps/code-cli` | `apps/code/package.json` and `apps/code/alias/package.json`, always the same | `.github/workflows/publish-code.yml` |
+| App | Image |
+| --- | --- |
+| Glory UI (chat) | `ghcr.io/<owner>/glory-ui:<version>` |
+| Code Glory (code) | `ghcr.io/<owner>/glory-ui-code:<version>` |
 
-To release, bump the version in the PR that should ship the change: a patch for fixes, a minor for new or changed
-features or API while the version is 0.x. All packages ship v0.0.1 together for the first release. The workflows
-publish with npm trusted publishing (OIDC): set this workflow file name as the trusted publisher of each package on
-npmjs.com once, and no `NPM_TOKEN` secret is needed.
+The tag also gets a GitHub Release listing those images, and `:latest` follows the newest tag. A manual run of
+the workflow builds the same images with a `sha-` tag only, for a try without a release. No run is ever cancelled;
+one app failing never stops the other.
+
+The package versions in the `package.json` files are still bumped by hand, with semver, alongside the tag: the
+version the app reports for itself (and the CLI prints) follows them.
 
 The app as bundled in glory-server is not versioned this way: it ships in every transformers release, as `b<build>`.
 

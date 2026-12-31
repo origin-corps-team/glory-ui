@@ -1,0 +1,24 @@
+# The Docker build context is the repository root; keep it to sources.
+# Dependencies are installed inside the image (npm ci), and the app's dist is
+# produced there too, so none of the local copies belong in the context.
+
+**/node_modules
+**/dist
+**/.svelte-kit
+**/build
+**/storybook-static
+**/test-results
+**/dev-dist
+**/*.log
+
+# repository metadata and docs the builds do not read
+.git
+.github
+report
+docs
+brand
+origin-site
+publication
+
+# demo artifacts
+**/demo/output

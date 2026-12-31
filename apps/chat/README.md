@@ -16,7 +16,7 @@ It works with a glory-server in either mode: **MODEL** (one model) or **ROUTER**
 
 ## Run it with npx
 
-Glory UI is published to npm as [`@origin-corps/chat-glory`](https://www.npmjs.com/package/@origin-corps/chat-glory), with [`@origin-corps/chat-glory-cli`](https://www.npmjs.com/package/@origin-corps/chat-glory-cli) as its short `glory-ui` command. It serves the prebuilt app as static files on localhost, or writes them to a folder for any static file server (see [Self-hosting](#self-hosting)); it brings no server and no models of its own. It needs Node.js 20 or later.
+Glory UI ships as a Docker image, `ghcr.io/<owner>/glory-ui`, and as the npm packages `@origin-corps/chat-glory` and `@origin-corps/chat-glory-cli` (its short `glory-ui` command), which serve the prebuilt app as static files on localhost or write them to a folder for any static file server (see [Self-hosting](#self-hosting)). It brings no server and no models of its own. The CLI needs Node.js 20 or later; the image needs Docker only.
 
 ```bash
 npx @origin-corps/chat-glory                              # serve it on http://127.0.0.1:3000 for glory-server on :9931
@@ -182,26 +182,16 @@ apps/chat/
 └── tests/                # unit, client and end-to-end tests, and the Storybook stories
 ```
 
-## Publishing to npm
+## Releasing
 
-Two packages go out with the same version: `@origin-corps/chat-glory`, which carries the app and the CLI, and `@origin-corps/chat-glory-cli` (in `alias/`), which depends on it and only forwards to its CLI so that `npx glory-ui` works. A unit test (`tests/unit/cli.test.ts`) fails when their versions drift apart.
+The release is a `v<version>` tag: [`docker-release.yml`](../../.github/workflows/docker-release.yml) builds [`Dockerfile`](Dockerfile) and publishes `ghcr.io/<owner>/glory-ui:<version>`, with a GitHub Release beside the tag (see [Releases](../../README.md#releases)). The image serves the app the same way the CLI does; `--server` points the browser at a glory-server.
 
-The version is set by hand and CI publishes it, as for `@origin-corps/glory-ui` (see [Releases](../../README.md#releases)). To release, bump the version in the PR that should ship it:
-
-```bash
-cd apps/chat
-npm version <version> --no-git-tag-version
-# then set the same version, and the same @origin-corps/chat-glory dependency, in alias/package.json
-```
-
-Once that reaches `master`, [`publish-chat.yml`](../../.github/workflows/publish-chat.yml) builds `dist`, checks that the package holds `dist/index.html` and no source maps, and publishes both packages with npm trusted publishing. A version npm already has publishes nothing, and a PR that changes the packages gets a dry run.
-
-To try a package before it is published:
+The npm packages (`@origin-corps/chat-glory` and `@origin-corps/chat-glory-cli` in `alias/`) carry the same version as the tag. Their `package.json` versions are bumped by hand; a unit test (`tests/unit/cli.test.ts`) fails when the app and the alias drift apart. They are packed locally for a try:
 
 ```bash
 npm run build
 npm pack
-npx ./origin-corps-chat-glory-app-<version>.tgz
+npx ./origin-corps-chat-glory-<version>.tgz
 ```
 
 Build right before packing: the package carries whatever is in `dist`, and this folder's `.npmrc` sets `ignore-scripts`, so npm runs no lifecycle script such as `prepack` that could build it for you.
